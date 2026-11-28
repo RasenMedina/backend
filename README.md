@@ -10,6 +10,8 @@ L'objectiu és posar en pràctica els conceptes treballats a classe, entendre co
 
 Cada pràctica té la seva pròpia carpeta i un fitxer `README.md` on explico els objectius, l'estructura dels fitxers, els conceptes treballats i les instruccions per executar-la.
 
+Les pràctiques P01, P02 i P03 formen part de l’evolució de **RAS Football**, un projecte web que incorpora progressivament noves funcionalitats: contacte, gestió esportiva i notícies. Mantinc les versions de cada pràctica per poder consultar-ne l’evolució.
+
 També utilitzo Git i GitHub per guardar els canvis i poder consultar l'evolució de cada activitat.
 
 ## Entorn de treball
@@ -20,6 +22,8 @@ Les eines i tecnologies que utilitzo són:
 - **Editor:** Visual Studio Code.
 - **Servidor local:** XAMPP amb Apache.
 - **Base de dades:** MySQL/MariaDB, quan la pràctica ho requereixi.
+- **Accés a dades:** PDO (PHP Data Objects).
+- **Administració de bases de dades:** phpMyAdmin.
 - **Control de versions:** Git i GitHub.
 - **Llibreries:** PHPMailer per a l'enviament de correus electrònics.
 
@@ -32,11 +36,11 @@ Backend/
 └── NF1/
     ├── apuntsClasse/
     ├── P01/
-    │   └── README.md
+    │   └── README1.md
     ├── P02/
-    │   └── README.md
+    │   └── README2.md
     └── P03/
-        └── README.md
+        └── README3.md
 ```
 
 - `README.md`: informació general del repositori.
@@ -51,9 +55,9 @@ L'estructura s'anirà ampliant a mesura que treballem nous continguts i activita
 
 | Pràctica | Tema | Estat |
 | --- | --- | --- |
-| [P01](NF1/P01/README.md) | Formulari de contacte amb PHP, validacions i PHPMailer | Completada i provada |
-| [P02](NF1/P02/README.md) | Pendent de revisar l'enunciat oficial | Pendent de revisió |
-| [P03](NF1/P03/README.md) | Pendent de revisar l'enunciat oficial | Pendent de revisió |
+| [P01](NF1/P01/README1.md) | Formulari de contacte amb PHP, validacions i PHPMailer | Completada i provada |
+| [P02](NF1/P02/README2.md) | Connexions PDO, MVC i CRUD de jugadors | Completada i provada |
+| P03 | Articles i paginació | En desenvolupament |
 
 ### P01 — Formulari de contacte amb PHP i PHPMailer
 
@@ -67,13 +71,41 @@ He comprovat el funcionament de les validacions i l'enviament real de correus am
 
 La pràctica utilitza uns estils CSS amb colors blau, blanc i gris, inspirats en el projecte RAS Football.
 
-La documentació completa es troba al [README de la P01](NF1/P01/README.md).
+La documentació completa es troba al [README de la P01](NF1/P01/README1.md).
 
-### P02 i P03
+### P02 — Connexions PDO i gestió de jugadors
 
-Aquestes pràctiques estan pendents de revisar segons els enunciats oficials.
+En aquesta pràctica he ampliat RAS Football amb una aplicació de gestió de jugadors connectada a MySQL mitjançant PDO.
 
-Els fitxers i les explicacions de cada activitat s'aniran actualitzant a mesura que avanci el treball.
+He implementat les quatre operacions CRUD:
+
+| Operació | Funcionalitat | Estat |
+| --- | --- | --- |
+| CREATE | Afegir jugadors | Implementada i provada |
+| READ | Consultar jugadors i els seus equips | Implementada i provada |
+| UPDATE | Modificar jugadors | Implementada i provada |
+| DELETE | Eliminar jugadors | Implementada i provada |
+
+He organitzat el codi seguint el patró MVC (Model-Vista-Controlador):
+
+- **Model:** `JugadorModel.php`, accés a les dades mitjançant PDO i consultes preparades.
+- **Vista:** `jugadors.vista.php`, presentació HTML, formularis i missatges.
+- **Controlador:** `JugadorController.php`, processament de peticions, validació i coordinació entre model i vista.
+- **Punt d'entrada:** `gestio/index.php`, inici de sessió, preparació del token CSRF i càrrega del controlador.
+
+La base de dades `Pt02_Rasen_Medina` conté les taules `equips`, `jugadors`, `entrenadors` i `users`. Els jugadors es relacionen amb els equips mitjançant la clau forana `equip_id`. La taula `users` queda preparada per a futures funcionalitats; encara no s'ha implementat el registre ni l'autenticació d'usuaris.
+
+He incorporat validacions al servidor, consultes preparades, escapament de dades HTML, protecció CSRF als formularis de creació, modificació i eliminació, confirmació abans d'eliminar i registre d'errors tècnics al servidor. Després de les operacions correctes, l'aplicació redirigeix el navegador i mostra un missatge de confirmació.
+
+He comprovat la connexió, el llistat amb els equips, les quatre operacions CRUD, la detecció de DNI duplicats i la sintaxi dels fitxers PHP revisats.
+
+La documentació completa es troba al [README de la P02](NF1/P02/README2.md).
+
+### P03 — Articles i paginació
+
+Aquesta pràctica està en desenvolupament. L'objectiu és ampliar RAS Football amb articles de notícies recuperats de la base de dades, mostrant el títol i el cos de cada article, amb cinc articles per pàgina i navegació Anterior i Següent.
+
+La integració ha de conservar les funcionalitats de contacte i gestió de jugadors de les pràctiques anteriors. La documentació i l'estat de les proves s'actualitzaran quan finalitzi aquesta fase.
 
 ## Com executar les pràctiques
 
@@ -94,6 +126,13 @@ Per exemple, per accedir a la P01:
 5. Iniciar MySQL/MariaDB només si la pràctica necessita una base de dades.
 6. Consultar el `README.md` de cada pràctica per comprovar si cal alguna configuració addicional.
 
+### Execució de la P02
+
+1. Iniciar Apache i MySQL des de XAMPP.
+2. Importar `NF1/P02/database/Pt02_Rasen_Medina.sql` amb phpMyAdmin.
+3. Configurar la connexió local amb MySQL.
+4. Obrir `http://localhost/PractiquesPHP/Backend/NF1/P02/gestio/`.
+
 ### Configuracions privades
 
 Algunes pràctiques necessiten dades de configuració, com ara credencials per connectar-se a un servidor SMTP.
@@ -104,12 +143,17 @@ Per exemple, la P01 inclou el fitxer `config.php.example`, que serveix de planti
 
 El `.gitignore` evita que aquest fitxer de configuració privat s'afegeixi accidentalment al repositori, sempre que no estigui versionat prèviament.
 
+Les credencials de connexió a MySQL també s’han de mantenir fora del repositori quan siguin privades.
+
 ## Criteris de treball
 
 Durant les pràctiques intento seguir aquests criteris:
 
 - Separar la lògica PHP de la vista HTML quan sigui possible.
 - Organitzar el codi en diferents fitxers segons la seva funció.
+- Aplicar MVC per separar l’accés a dades, la lògica i la presentació.
+- Utilitzar PDO i consultes preparades per treballar amb bases de dades relacionals.
+- Protegir les operacions que modifiquen dades mitjançant tokens CSRF.
 - Afegir comentaris que m'ajudin a entendre el funcionament del codi.
 - Validar les dades rebudes dels formularis des del servidor.
 - Mostrar les dades de manera segura per evitar que s'interpreti codi HTML introduït per l'usuari.

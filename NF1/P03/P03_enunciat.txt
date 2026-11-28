@@ -1,64 +1,45 @@
-Pràctica 01 - Creació d'un formulari
-Oberta el divendres, 13 de setembre 2024, 19:30
-Venciment: diumenge, 5 d’octubre 2025, 23:59
-[4/10]
+Pràctica 03 - Paginació
+Oberta el
+dijous, 8 d’octubre 2026, 15:00
+Venciment:
+dijous, 29 d’octubre 2026, 23:59
+Blocs de contingut principal
+Objectius:
 
-o   Crear un formulari per a afegir nom, adreça de correu i text.
-
-o   A l'hora d'enviar, si tot els camps són correctes, mostrarà un missatge que digui "Enviat correctament"  altrament ens informarà de quins camps estan buits.
-
-o   Crear l'estructura en HTML
-
-o   Crear estils CSS. Podeu fer servir els estils que us he deixat al moodle "estils.css"  o si no els que creieu convenient.
-
-[4/10]
-
-o   Validar les dades del formulari i enviar el correu amb PHP
-
-·         tenen contingut els camps a omplir?
-
-·         són les dades correctes als camps?
-
-·         s'han enviat les dades?
-
-·         comprovar l'estat dels errors. Hi ha errors?
-
-o   evitar l’injecció de codi
-
-o  enviar correu configurant php.ini [0,5/4]
-
-[2/10]
-
-Feu que el vostre formulari treballi amb PHPMailer.
+Creant lògica i la seva paginació dels articles que mostrem a la pràctica anterior.
 
 
-Requeriments mínims per a aprovar la pràctica:
+·         La informació que mostrarem a cada pagina serà extreta de la BDD i aquesta serà el Títol de l'article i el seu cos. 
 
- 1.- validació de $POST (opció més correcte) o fent required als inputs de l’html i que surti un missatge dient “Enviat correctament”
+·         Connecteu-vos a la BDD mitjançant try...catch i fent servir PDO. Comproveu si la connexió és correcte i feu servir die() en cas de ser necessari.
 
-2.- Que el contingut de les caselles no s’esborri en cas d’haver algun error
+·         L’extracció de les dades la fareu mitjançant una consulta SQL i en cas de no haver-hi articles, redirigireu a la vostra url de la pràctica anterior (per tal de que l'usuari pugui introduir articles (post).
 
-3.- diferenciar la lògica de la vista
+·         Establir el número de pàgina en la que l’usuari es troba, en cas de no trobar cap valor serà per defecte la pàgina 1.
 
- 
+·         Definiu 5 post per pàgina i calculeu el número total de pàgines que tindrà la paginació en funció del total dels articles.
 
-Baixa nota:
+ ·         Creeu dos etiquetes div, en una d’elles guardarem els articles i en l’altra tractarem l’estat del botó Anterior i Següent.
 
-1.- Treballar amb un sol fitxer php
+ ·         En cas de crear una BDD, has de lliurar l’esquema de la mateixa amb el següent format: pt03_Nom_Cognom.sql
 
-2.- No evitar l’injecció de codi
+ ·         La crida a la BDD ha de ser així:
 
-Suspès:
+                          $nom_variable_connexio= ....dbname=pt03_nom_cognom', 'root', '');
 
-            1.- no posar el nom als fitxers
+                         CREATE DATABASE IF NOT EXISTS `pt03_Nom_Cognom`;
 
-            2.- no comentar el codi
+                         USE `pt03_Nom_Cognom`;
 
-            3.- fora de termini
+           o fer això:
 
-            4.- copiar-se d’un company o deixar-se copiar
+                         DROP DATABASE IF EXISTS pt03_Nom_Cognom;
 
 Lliurament:
 
-·        El nom del fitxer haurà de ser: Nom_Cognom_Pt01.rar/.zip
+·                   Cal fer un README tot especificant i/o detallant què heu fet a la pràctica. Justifiqueu els motius
+
+·                   Adjunteu l’esquema de la vostra BDD.
+
+·                   El nom del fitxer haurà de ser: Nom_Cognom_Pt03.rar/.zip
 
