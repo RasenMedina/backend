@@ -1,17 +1,11 @@
 
-<!DOCTYPE html>
-<html lang="ca">
+<?php
+// Reutilitzem la capçalera i la navegació de tota la P03.
+$titolPagina = 'Gestió de jugadors';
+$rutaBase = '../';
+require __DIR__ . '/../../views/parcials/capcalera.php';
+?>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gestió de jugadors | RAS Football</title>
-
-    <!-- El navegador obrirà aquesta pàgina des de gestio/index.php. Per això pugem un nivell fins a P02 per carregar estils.css. -->
-    <link rel="stylesheet" href="../css/estils.css">
-</head>
-
-<body>
 
     <main class="contenidor">
 
@@ -265,5 +259,4 @@
             </form>
         </section>
     </main>
-</body>
-</html>
+<?php require __DIR__ . '/../../views/parcials/peu.php'; ?>

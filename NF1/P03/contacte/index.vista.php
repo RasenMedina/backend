@@ -29,45 +29,13 @@
 
 
 <!-- DOCTYPE: Indica al navegador que el document utilitza HTML5. Ajuda a evitar modes de compatibilitat antics. -->
-<!DOCTYPE html>
+<?php
+// Reutilitzem la capçalera i la navegació de tota la P03.
+$titolPagina = 'Formulari de contacte';
+$rutaBase = '../';
+require __DIR__ . '/../views/parcials/capcalera.php';
+?>
 
-<!-- html: És l'element principal de tot el document HTML. -->
-<!-- lang="ca": Indica que l'idioma principal de la pàgina és el català. És útil per a l'accessibilitat i els cercadors. -->
-<html lang="ca">
-
-<!-- head: Conté informació sobre el document. Aquesta informació no forma part del contingut principal visible de la pàgina. -->
-<head>
-    <!-- charset="UTF-8": Defineix la codificació de caràcters. UTF-8 permet mostrar correctament accents, dièresis, símbols i altres caràcters especials. -->
-    <meta charset="UTF-8">
-
-    <!-- 
-        viewport: Permet adaptar la pàgina a diferents pantalles.
-        width=device-width: Utilitza l'amplada del dispositiu.
-        initial-scale=1: Estableix l'escala inicial de visualització.
-    -->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- description: Proporciona una breu descripció del contingut de la pàgina per a cercadors i altres eines. -->
-    <meta
-        name="description"
-        content="Formulari de contacte desenvolupat amb PHP i PHPMailer per a la pràctica P01 de Desenvolupament Web en Entorn Servidor."
-    >
-
-    <!-- author: Identifica l'autor del document HTML. -->
-
-    <!-- title: Defineix el títol que apareix a la pestanya del navegador. -->
-    <title>Formulari de contacte</title>
-
-    <!--
-        link: Vincula el document HTML amb un fitxer extern.
-        rel="stylesheet": Indica que el fitxer és un full d'estils CSS.
-        href="estils.css": Indica la ruta relativa del fitxer CSS.
-    -->
-    <link rel="stylesheet" href="css/estils.css">
-</head>
-
-<!-- body: Conté tots els elements visibles de la pàgina. -->
-<body>
     <!-- main: Representa el contingut principal de la pàgina. -->
     <main class="contenidor">
 
@@ -210,5 +178,4 @@
             </button>
         </form>
     </main>
-</body>
-</html>
+<?php require __DIR__ . '/../views/parcials/peu.php'; ?>

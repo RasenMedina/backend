@@ -7,7 +7,7 @@
  */
 
 require_once __DIR__ . '/../models/JugadorModel.php';
-require_once __DIR__ . '/../../funcions.php';
+require_once __DIR__ . '/../../app/funcions.php';
 
 // Variables que utilitzarem a la vista.
 $jugadors = [];

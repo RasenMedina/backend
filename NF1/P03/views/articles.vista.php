@@ -1,13 +1,10 @@
-<!DOCTYPE html>
-<!-- Autor: Rasen Medina | Vista del llistat paginat. -->
-<html lang="ca">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Notícies | RAS Football</title>
-    <link rel="stylesheet" href="public/css/estils.css">
-</head>
-<body><main class="contenidor">
+<?php
+// Reutilitzem la capçalera i la navegació de tota la P03.
+$titolPagina = 'Notícies';
+$rutaBase = '';
+require __DIR__ . '/parcials/capcalera.php';
+?>
+<main class="contenidor">
     <h1>Notícies de RAS Football</h1>
     <p><?= $totalArticles ?> articles · Pàgina <?= $pagina ?> de <?= $totalPagines ?></p>
     <a class="boto" href="index.php?accio=crear">Afegir article</a>
@@ -38,4 +35,4 @@
             <span class="desactivat" aria-disabled="true">Següent</span>
         <?php endif; ?>
     </div>
-</main></body></html>
+</main><?php require __DIR__ . '/parcials/peu.php'; ?>
