@@ -16,33 +16,70 @@ Mostrem notícies amb títol i cos, cinc per pàgina, mitjançant PHP, PDO i MyS
 - `app/funcions.php`: escapament HTML reutilitzable.
 - `views/`: HTML del llistat i del formulari, sense SQL.
 - `public/css/estils.css`: estils de RAS Football.
+- `contacte/`: formulari de contacte i enviament de correus amb PHPMailer (P01).
+- `gestio/`: gestió CRUD de jugadors mitjançant PDO i MVC (P02).
+- `views/parcials/capcalera.php`: capçalera i navegació compartides.
+- `views/parcials/peu.php`: peu de pàgina compartit.
+- `database/migrar_p02.sql`: migració de les dades de la P02 a la base de dades unificada.
 
 ## Paginació
 
 `COUNT(*)` recupera el total; `ceil(total / 5)` calcula les pàgines. `OFFSET = (pagina - 1) * 5` indica quants registres saltem. `LIMIT 5` limita els resultats. Ordenem per ID descendent. Validem el GET i limitem la pàgina al rang disponible. Els controls Anterior i Següent es desactiven als extrems. Si la taula és buida, redirigim al formulari.
-
-## Seguretat
-
-Consultes preparades amb paràmetres, validació al servidor, escapament HTML amb `escapar()`, token CSRF en la creació i redirecció després del POST. Les credencials són les locals de XAMPP. No hi ha autenticació ni autorització d'usuaris en aquesta pràctica; no publicar-la com a servei públic.
 
 ## Execució
 
 1. Iniciar Apache i MySQL a XAMPP.
 2. Importar `database/pt03_Rasen_Medina.sql` a phpMyAdmin.
 3. Si les taules de gestió són buides, importar `database/migrar_p02.sql` per copiar les dades de P02 (sense modificar-les).
-4. Obrir `http://localhost/PractiquesPHP/Backend/NF1/P03/`.
+4. Cal configurar el fitxer SMTP privat per poder enviar correus.
+5. Obrir `http://localhost/PractiquesPHP/Backend/NF1/P03/`.
 
-## Proves pendents de confirmar a XAMPP
+## Comprovacions realitzades a XAMPP
 
-- 12 articles: pàgines de 5, 5 i 2.
-- Anterior desactivat a la primera; Següent a l'última.
-- `?pagina=abc`, `?pagina=0` i `?pagina=999`.
-- Afegir un article i comprovar que apareix primer; refrescar sense duplicar.
-- Validació de camps i escapament de text HTML.
-- En una base de proves buida, comprovar la redirecció al formulari.
+S'han realitzat les proves següents durant el desenvolupament de la pràctica:
 
-La sintaxi PHP es comprova amb `php -l`; les proves amb MySQL local s'han de confirmar abans de donar la pràctica per provada.
+- Paginació inicial de 12 articles distribuïts en tres pàgines (5, 5 i 2).
+- Funcionament dels botons Anterior i Següent.
+- Creació de nous articles i actualització del nombre total de pàgines.
+- Integració de la gestió de jugadors de la P02.
+- Integració del formulari de contacte de la P01.
+- Comprovació de sintaxi dels fitxers PHP mitjançant `php -l`.
+- Comprovació de la protecció XSS: el codi JavaScript introduït es mostra com a text i no s'executa.
+- Comprovació de la protecció CSRF: el servidor rebutja les peticions amb un token incorrecte.
+- Comprovació que el fitxer de configuració SMTP privat està exclòs del repositori mitjançant `.gitignore` i no apareix a l'historial de Git consultat.
+
+Queda pendent comprovar la redirecció al formulari de creació quan no existeix cap article, utilitzant una base de dades de proves per evitar eliminar les dades originals.
 
 ## Integració de les pràctiques
 
 La navegació compartida utilitza `views/parcials/capcalera.php` i `peu.php`. El contacte conserva PHPMailer; la gestió de jugadors i els articles comparteixen `database/connexio.php`. La P02 original es conserva. La migració només s’executa amb les quatre taules de gestió de destí buides. El fitxer SMTP privat no s’ha de versionar.
+
+## Seguretat de l'aplicació
+
+Durant el desenvolupament de la pràctica s'han incorporat diferents mesures de seguretat:
+
+- Consultes preparades mitjançant PDO per prevenir la injecció SQL.
+- Escapament de les dades HTML mitjançant `htmlspecialchars()` per prevenir atacs XSS.
+- Tokens CSRF associats a la sessió per protegir la creació d'articles i les operacions de creació, modificació i eliminació de jugadors.
+- Validació de les dades dels formularis al servidor.
+- Validació dels paràmetres GET de la paginació.
+- Gestió d'excepcions i registre intern dels errors.
+- Separació de la lògica, l'accés a dades i la presentació mitjançant MVC.
+- Patró POST/Redirect/GET per evitar la repetició accidental de determinades operacions.
+
+### Comprovacions funcionals
+
+S'ha comprovat el funcionament de la paginació, la inserció d'articles, el CRUD de jugadors i el formulari de contacte integrat amb PHPMailer.
+
+Els fitxers PHP propis de la pràctica han superat la comprovació de sintaxi amb `php -l`.
+
+### Futures millores
+
+- Autenticació i registre d'usuaris.
+- Emmagatzematge segur de contrasenyes amb `password_hash()`.
+- Verificació de contrasenyes amb `password_verify()`.
+- Control de permisos i propietat dels articles.
+- Protecció CSRF i limitació d'enviaments del formulari de contacte.
+- Configuració d'un usuari MySQL amb permisos limitats en un entorn de producció.
+
+Aquestes millores permetran continuar desenvolupant el projecte RAS Football en les pràctiques posteriors.
