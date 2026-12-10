@@ -1,16 +1,17 @@
 <?php
+// Autor: Rasen Medina | PrjF1.
 // Reutilitzem la capçalera i la navegació de tota la P03.
-$titolPagina = 'Afegir article';
+$titolPagina = $accio === 'editar' ? 'Editar article' : 'Afegir article';
 $rutaBase = '';
 require __DIR__ . '/parcials/capcalera.php';
 ?>
 <main class="contenidor">
-    <h1>Afegir article</h1>
+    <h1><?= escapar($titolPagina) ?></h1>
     <p>Introdueix el títol i el cos de la notícia.</p>
     <?php if (isset($errors['general'])): ?>
         <p class="error"><?= escapar($errors['general']) ?></p>
     <?php endif; ?>
-    <form action="index.php?accio=crear" method="POST">
+    <form action="index.php?accio=<?= escapar($accio) ?>&amp;id=<?= (int)$id ?>" method="POST">
         <!-- Token de sessió per validar la petició al controlador. -->
         <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
         <label for="titol">Títol</label>

@@ -59,7 +59,7 @@ L'estructura s'anirà ampliant a mesura que treballem nous continguts i activita
 | [P01](NF1/P01/README1.md) | Formulari de contacte amb PHP, validacions i PHPMailer | Completada i provada |
 | [P02](NF1/P02/README2.md) | Connexions PDO, MVC i CRUD de jugadors | Completada i provada |
 | [P03](NF1/P03/README3.md) | Articles, paginació i integració | Funcionalitats principals completades i provades |
-| PrjF1 | Validació d’usuaris i registre de sessions | Pendent de desenvolupar |
+| [PrjF1](NF1/PrjF1/README_PrjF1.md) | Validació d’usuaris i registre de sessions | Implementació pendent de proves |
 
 ### P01 — Formulari de contacte amb PHP i PHPMailer
 
@@ -299,21 +299,13 @@ Durant les pràctiques intento seguir aquests criteris:
 - Provar les funcionalitats abans de donar una pràctica per acabada.
 - Revisar els requisits dels enunciats de cada activitat.
 
-## Proper pas: PrjF1 — Validació d'usuaris i registre de sessions
+## PrjF1 — Validació d’usuaris i registre de sessions
 
-La següent fase ampliarà RAS Football amb autenticació i gestió d'usuaris. A partir dels conceptes treballats a classe, els objectius previstos són:
-
-- Formularis de registre i inici de sessió, amb validació al servidor.
-- Comprovació de l'existència i unicitat dels comptes.
-- Emmagatzematge de contrasenyes amb `password_hash()` i verificació amb `password_verify()`, mai en text pla.
-- Gestió de sessions amb `session_start()`, `$_SESSION` i tancament de sessió.
-- Control d'accés i de propietat dels articles i de les operacions reservades a usuaris autenticats.
-- Continuar aplicant MVC i reutilitzant les funcionalitats de les pràctiques anteriors.
-
-Aquest apartat és una previsió de treball, no una descripció de funcionalitats ja implementades. L'autenticació social i altres ampliacions es valoraran en fases posteriors.
+Implementació preparada, pendent de proves a XAMPP: registre, login, logout, hash de contrasenyes, sessions de 40 minuts d’inactivitat, cookies de sessió i CRUD d’articles amb control de propietat. Base de dades independent `pt04_rasen_medina` amb migració des de P03. Es mantenen les funcionalitats anteriors. [Documentació i proves](NF1/PrjF1/README_PrjF1.md).
 
 ## Autoria
 
 **Rasen Medina** — Alumne de 2n de DAW.
 
 Repositori acadèmic per guardar les pràctiques i seguir el meu aprenentatge en desenvolupament web en entorn servidor.
+

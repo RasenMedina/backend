@@ -1,5 +1,10 @@
 
 <?php
+// Autor: Rasen Medina | PrjF1.
+require_once __DIR__.'/../app/session.php'; iniciarSessio();
+// La gestió continua disponible després del login; no exposem dades personals a visitants.
+exigirUsuari();
+
 /*
  * FITXER: index.php
  *
