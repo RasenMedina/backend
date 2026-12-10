@@ -1,0 +1,7 @@
+Lliurament de tot fins PrjF2
+
+Alumne: Rasen Mediñà i Masdeu
+Assignatura: Desenvolupament web en entorn servidor
+Projecte: RAS Football
+Repositori GitHub: https://github.com/RasenMedina/backend
+

@@ -1,0 +1,74 @@
+PrjF2 - Miscel·lània
+Oberta el
+dilluns, 3 de novembre 2025, 15:05
+Venciment:
+divendres, 30 de gener 2026, 23:59
+Blocs de contingut principal
+# Ordenació dels articles [2/10]
+Ordenar articles de forma DESC o ASC, en funció de valors com ara la data o alfabèticament
+
+
+
+
+
+# Remember me [2/10]
+Si l'usuari marca aquesta opció en logar-se, haurem de recordar la seva contrasenya quan iniciï sessió. Cal fer servir un token per a tractar aquest cas
+
+
+
+# reCAPTCHA [2/10]
+Quan l'usuari prova de logar-se, i després de 3 intents fallits se li demanarà a l'usuari que confirmi un reCAPTCHA. El tipus de reCAPTCHA que utilitzeu serà de la vostra elecció.
+
+
+
+
+
+# Editar perfil personal [1/10]
+Canviar dades del perfil personal, com ara la imatge/avatar, el nickname, ....
+
+Les dades actuals que pugui modificar l'usuari, li han d'aparèixer al formulari de canvi de dades del perfil
+
+
+
+# Usuari Admin [1/10]
+Crear un usr Admin que pugui esborrar altres usuaris. Què cal fer amb els articles associats a aquest usuari esborrat? Justifica la teva elecció al README
+
+# Barra de cerca [2/10]
+Permet cercar per almenys un dels camps de les fitxes. Guarda les cerques realitzades.
+
+La forma senzilla de fer-ho és, que una vegada introduïm el valor a cercar, premem enter i el cerca, o podem fer que a mida que anem cercant va mostrant els resultats de cerca (caldria fer javascript/ajax)
+
+# Configuracions de seguretat
+Deixa constància al README de les configuracions de seguretat que apliqueu, entre d'altres al fitxer  .htaccess >> diapo 81
+
+
+A tenir en compte: 
+
+·         Treballeu amb funcions
+
+
+ ·         La crida a la BDD ha de ser així:
+
+                          $nom_variable_connexio= ....dbname=pt05_nom_cognom', 'root', '');
+
+                         CREATE DATABASE IF NOT EXISTS `pt05_Nom_Cognom`;
+
+                         USE `pt03_Nom_Cognom`;
+
+           o fer això:
+
+                         DROP DATABASE IF EXISTS pt05_Nom_Cognom;
+
+Lliurament:
+
+·                    Cal posar les credencials de l'usuari ADMIN al README
+
+·                    Cal treballar amb repositori Git
+
+·                    A cadascú dels fitxers desenvolupats haurà d’aparèixer el vostre nom a la capçalera i el codi comentat.
+
+·                   Cal fer un README tot especificant i/o detallant què heu fet a la pràctica. Justifiqueu els motius
+
+·                   Adjunteu l’esquema de la vostra BDD.
+
+
