@@ -1,41 +1,99 @@
 <?php
 /**
  * Autor: Rasen Mediñà i Masdeu
- * Títol: Administració de comptes
- * Descripció: Autoritza les peticions AJAX de llistat, eliminació, rols i bloqueig.
+ * Títol: Controlador d'administració
+ * Descripció: Gestiona els usuaris amb formularis GET i POST, sense AJAX.
  */
-function respostaAdmin(int $codi,array $dades): never
-{
-    header('Content-Type: application/json; charset=utf-8');
-    header('Cache-Control: no-store');
-    http_response_code($codi);
-    echo json_encode($dades,JSON_UNESCAPED_UNICODE);
-    exit;
-}
+
+// La capçalera amaga el menú Admin als altres usuaris, però això no és una
+// protecció suficient: qualsevol persona pot escriure una URL manualment.
+// esAdmin() consulta a la BD el rol i l'estat del compte autenticat.
 if (!esAdmin()) {
-    if ($accio==='usuaris') errorHttp(403);
-    respostaAdmin(usuariId()===null?401:403,['error'=>'Accés no autoritzat.']);
+    errorHttp(403);
 }
-if ($accio==='usuaris') {
-    if ($_SERVER['REQUEST_METHOD']!=='GET') errorHttp(405);
-    require BASE_PATH.'/views/usuaris.vista.php'; return;
+
+// Evitem que el navegador desi una resposta amb informació dels comptes.
+header('Cache-Control: no-store');
+
+// 1. CONSULTA DEL LLISTAT (GET).
+if ($accio === 'usuaris') {
+    if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+        errorHttp(405);
+    }
+
+    // El model obté només ID, nickname, email, rol i estat.
+    // No recupera les contrasenyes ni els tokens dels comptes.
+    $usuaris = llistarUsuaris($pdo);
+    $idActual = usuariId();
+
+    // Missatges flash: es guarden fins al GET posterior a un formulari.
+    $missatge = $_SESSION['admin_missatge'] ?? '';
+    $error = $_SESSION['admin_error'] ?? '';
+    unset($_SESSION['admin_missatge'], $_SESSION['admin_error']);
+
+    // La vista rep les dades i les mostra amb HTML. No executa SQL.
+    require BASE_PATH . '/views/usuaris.vista.php';
+    return;
 }
-if ($accio==='llistar-usuaris') {
-    if ($_SERVER['REQUEST_METHOD']!=='GET') respostaAdmin(405,['error'=>'Mètode no permès.']);
-    respostaAdmin(200,['users'=>llistarUsuaris($pdo),'actual'=>usuariId()]);
+
+// 2. OPERACIONS QUE MODIFIQUEN LA BASE DE DADES (POST).
+// La llista d'accions és tancada: no executem cap operació desconeguda.
+if (!in_array($accio, ['eliminar-usuari', 'canviar-rol', 'bloquejar-usuari'], true)) {
+    errorHttp(404);
 }
-if ($_SERVER['REQUEST_METHOD']!=='POST') respostaAdmin(405,['error'=>'Mètode no permès.']);
-$token=$_POST['csrf_token']??null;
-if (!is_string($token)||!hash_equals($_SESSION['csrf_token'],$token)) respostaAdmin(403,['error'=>'CSRF incorrecte.']);
-$id=filter_var($_POST['id']??null,FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
-if (!$id || $id===usuariId()) respostaAdmin(400,['error'=>'ID incorrecte o operació sobre el teu propi compte.']);
-if ($accio==='eliminar-usuari') {
-    if (!eliminarUsuari($pdo,$id)) respostaAdmin(404,['error'=>'Usuari no eliminable.']);
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    errorHttp(405);
+}
+
+// Comprovem el token de sessió abans de modificar qualsevol dada.
+comprovarCSRF();
+
+$idActual = usuariId();
+$id = filter_var(
+    $_POST['id'] ?? null,
+    FILTER_VALIDATE_INT,
+    ['options' => ['min_range' => 1]]
+);
+
+$missatge = '';
+$error = '';
+
+// No es poden executar aquestes operacions sobre el compte propi.
+if ($id === false || $id === $idActual) {
+    $error = 'Identificador incorrecte o operació sobre el compte propi.';
+} elseif ($accio === 'eliminar-usuari') {
+    // El model només elimina comptes no administradors.
+    // Els articles es conserven amb user_id NULL; els tokens s'eliminen.
+    if (eliminarUsuari($pdo, $id)) {
+        $missatge = 'Usuari eliminat correctament.';
+    } else {
+        $error = 'L’usuari no existeix o no es pot eliminar.';
+    }
 } else {
-    $valor=campPost('valor');
-    if (!in_array($valor,['0','1'],true)) respostaAdmin(400,['error'=>'Valor incorrecte.']);
-    if (!canviarEstatUsuari($pdo,$id,$accio==='canviar-rol'?'admin':'blocked',(int)$valor,usuariId())) {
-        respostaAdmin(409,['error'=>'No es pot modificar aquest compte.']);
+    // 0 significa desactivar el rol/bloqueig; 1 significa activar-lo.
+    // El valor rebut del formulari no és fiable fins que el validem.
+    $valor = campPost('valor');
+    if (!in_array($valor, ['0', '1'], true)) {
+        $error = 'El valor rebut no és vàlid.';
+    } else {
+        // El nom de columna el decideix el controlador, mai el navegador.
+        $camp = $accio === 'canviar-rol' ? 'admin' : 'blocked';
+
+        // El model comprova els permisos i revoca els tokens en el canvi.
+        if (canviarEstatUsuari($pdo, $id, $camp, (int) $valor, $idActual)) {
+            $missatge = $accio === 'canviar-rol'
+                ? 'Rol actualitzat correctament.'
+                : 'Estat del compte actualitzat correctament.';
+        } else {
+            $error = 'No es pot modificar aquest compte.';
+        }
     }
 }
-respostaAdmin(200,['success'=>true]);
+
+// 3. POST/REDIRECT/GET.
+// Guardem el resultat a la sessió i tornem al llistat mitjançant un GET.
+// Això evita repetir una eliminació en recarregar la pàgina amb F5.
+$_SESSION['admin_missatge'] = $missatge;
+$_SESSION['admin_error'] = $error;
+redirigir('usuaris');

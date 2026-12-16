@@ -10,11 +10,11 @@ En aquesta fase integro el que ja funciona amb noves preferències dels usuaris,
 | Remember me (2 punts) | Token aleatori, hash a BD, cookie persistent de 30 dies. |
 | reCAPTCHA (2 punts) | Apareix després de tres errors de login; verificació al servidor abans de comprovar credencials. |
 | Editar perfil (1 punt) | Nickname i fullname amb valors actuals, pujada/eliminació d'avatar, canvi de contrasenya amb verificació de l'anterior. |
-| Administrador (1 punt) | Llistat, canvis de rol, bloqueig i eliminació; es conserven articles sense propietari, esborrem tokens i dades de configuració. |
+| Administrador (1 punt) | Llistat amb GET; canvis de rol, bloqueig i eliminació amb formularis POST i redirecció; es conserven articles sense propietari, esborrem tokens i dades de configuració. |
 | Barra de cerca (2 punts) | Cercador del catàleg i dels articles; historial en BD per compte i sessió per visitant. |
 | Seguretat, comentaris i esquema | Fitxers privats, CSRF, PDO, escapament, sessions, autoria a capçalera i documentació. |
 
-Les funcions anteriors de contacte, CRUD de jugadors, articles i paginació es mantenen. He organitzat el projecte amb app/controllers, app/models, views, public, config i database. Els fitxers PHP comuns reutilitzen BASE_PATH, i BASE_URL permet moure el projecte sense modificar totes les URL.
+Les funcions anteriors de contacte, CRUD de jugadors, articles i paginació es mantenen. He optat pels formularis PHP normals en l’administració en lloc d’AJAX, sense perdre la funcionalitat dels botons. La BD es crea completa amb database/esquema.sql, sense dependre de les bases de les activitats anteriors. He organitzat el projecte amb app/controllers, app/models, views, public, config i database. Els fitxers PHP comuns reutilitzen BASE_PATH, i BASE_URL permet moure el projecte sense modificar totes les URL.
 
 ## Proves i lliurament
 

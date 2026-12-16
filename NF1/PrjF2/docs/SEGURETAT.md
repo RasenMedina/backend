@@ -17,7 +17,7 @@ La protecció contra hotlinking depèn del domini de producció i no està activ
 | Risc | Mesura |
 |---|---|
 | Injecció SQL | PDO, prepare/execute i bindValue amb paràmetres; ORDER BY en una llista tancada. |
-| XSS | escapar() en la sortida HTML; textContent per a les dades AJAX; enllaços de les fitxes només HTTPS. |
+| XSS | escapar() en la sortida HTML, inclosos els camps dels comptes; enllaços de les fitxes només HTTPS. |
 | CSRF | Token aleatori desat a la sessió i validat en totes les mutacions POST. |
 | Fixació de sessió | session_regenerate_id(true) al login; cookies HttpOnly, SameSite=Lax i Secure si HTTPS. |
 | Sessió caducada o compte bloquejat | 40 minuts d'inactivitat i 8 hores de sessió (recordatori explícit pot tornar a autenticar). Validació de User-Agent i auth_version a la BD. |

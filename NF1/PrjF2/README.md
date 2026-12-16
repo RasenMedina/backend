@@ -26,7 +26,7 @@ Cada carpeta de `NF1` al repositori original és una fotografia de l'estat del p
 - Desar la cerca a la sessió del visitant o a la base de dades del compte; desar les preferències en galetes i, si hi ha usuari, a la seva configuració.
 - Iniciar sessió amb correu electrònic i contrasenya, recordar el compte durant 30 dies i validar reCAPTCHA després de tres intents fallits.
 - Editar el nom d'usuari, nom complet, avatar i contrasenya (el correu identifica el compte i queda en mode lectura).
-- Administrar comptes amb AJAX: llistar, promoure, retirar rol, bloquejar, desbloquejar i eliminar. Només accessible als administradors.
+- Administrar comptes amb formularis PHP i POST: llistar, promoure, retirar rol, bloquejar, desbloquejar i eliminar. Només accessible als administradors.
 - Gestionar jugadors de la BD (alta, modificació, baixa) i enviar el formulari de contacte per SMTP.
 
 Els rànquings, un sistema específic de comentaris dels debats i la recuperació de contrasenya per correu són ampliacions futures. Canviar la contrasenya des del perfil sí que està implementat. L'autenticació social amb Google té integració opcional mitjançant HybridAuth, que requereix configuració externa i proves pròpies.
@@ -58,14 +58,14 @@ RAS Football/
 ├── config/env.php            Lectura del fitxer .env
 ├── database/
 │   ├── connexio.php
-│   ├── esquema.sql           Instal·lació o actualització no destructiva
+│   ├── esquema.sql           Instal·lació completa de la base de dades
 │   └── ESQUEMA.md            Diagrama de dades
 ├── views/                    Vistes HTML/PHP
 │   └── parcials/             Capçalera, peu i targetes reutilitzables
 ├── public/
 │   ├── assets/images/        Logotip i fotografies
 │   ├── css/                  Tailwind compilat i estils complementaris
-│   └── js/                   Validació i AJAX
+│   └── js/                   Validació al navegador
 ├── errors/                   Plantilla i pantalles HTTP
 ├── src/input.css             Font de Tailwind
 ├── vendor-local/PHPMailer/   Biblioteca original del professor
@@ -93,14 +93,16 @@ C:\xampp\htdocs\PractiquesPHP\Backend\NF1\PrjF2
 
 L'arxiu `index.php`, `.htaccess` i les carpetes del projecte han de quedar directament dins d'aquesta carpeta, sense un nivell extra. Les carpetes antigues `gestio/` i `contacte/` ja no són necessàries: la lògica és a controllers, models, services i views. No esborris la còpia fins que les proves siguin correctes.
 
-### 2. Actualitzar la base de dades
+### 2. Instal·lar la base de dades
 
 1. Obre XAMPP i inicia Apache i MySQL.
 2. Entra a [http://localhost/phpmyadmin/](http://localhost/phpmyadmin/).
 3. A la pàgina inicial de phpMyAdmin, tria **Importar**, selecciona `database/esquema.sql` i executa el fitxer. El mateix script selecciona `pt05_rasen_medina`.
-4. Comprova que existeixen les nou taules indicades a [l'esquema](database/ESQUEMA.md). Si ja existia la base, es mantenen usuaris, articles, jugadors, entrenadors, equips i tokens existents. No cal esborrar la base anterior.
+4. Comprova que existeixen les nou taules indicades a [l'esquema](database/ESQUEMA.md), les sis fitxes destacades, cinc articles inicials i tres equips en una instal·lació nova.
 
-El script utilitza sintaxi de MariaDB de XAMPP (`ADD COLUMN IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`) i està dissenyat per repetir-se en la mateixa estructura. Si surt algun error SQL, no continuïs: fes captura del missatge, no de les credencials.
+El fitxer `esquema.sql` crea tota l'estructura des de zero amb `CREATE DATABASE IF NOT EXISTS` i `CREATE TABLE IF NOT EXISTS`. No necessita cap base de dades d'una pràctica anterior, ni elimina taules o registres. Es pot repetir si les taules existents coincideixen amb l'esquema, però no és una migració de columnes d'una versió antiga. Si tens dades anteriors que vols conservar o una taula incompatible, fes una còpia i planifica una migració abans de substituir res. En cas d'error SQL, no continuïs: comprova el missatge i la connexió amb la BD.
+
+El projecte final utilitza una sola base de dades, `pt05_rasen_medina`. Les bases de les pràctiques antigues són independents i no cal importar-les per executar la versió final.
 
 ### 3. Variables d'entorn
 
@@ -145,7 +147,7 @@ Proves des del terminal:
 /c/xampp/php/php.exe tests/proves.php --bdd
 ```
 
-Per als passos del navegador consulta [PROVES.md](docs/PROVES.md). Les proves de navegador són necessàries per validar reCAPTCHA, SMTP, cookies, AJAX i els estils.
+Per als passos del navegador consulta [PROVES.md](docs/PROVES.md). Les proves de navegador són necessàries per validar reCAPTCHA, SMTP, cookies, administració i els estils.
 
 ### 6. Moure la versió final a l'arrel del repositori
 
@@ -156,6 +158,8 @@ Obre [http://localhost/PractiquesPHP/Backend/](http://localhost/PractiquesPHP/Ba
 ## Decisions que he pres
 
 **MVC.** El navegador fa peticions a index.php. L'encaminador selecciona un controlador d'una llista tancada. El controlador valida dades i demana al model la informació; el model parla amb MySQL amb PDO. La vista només presenta els resultats. Les funcions comunes i els parcials eviten duplicar codi.
+
+**Administració sense AJAX.** El controlador consulta els usuaris amb GET i executa els canvis amb formularis POST. Comprovo rol, token CSRF, identificador i operació al servidor. Després aplico POST/Redirect/GET per evitar repetir els canvis quan es recarrega la pàgina. He optat per aquesta implementació perquè treballa els conceptes de PHP i MVC que s’estudien ara mateix.
 
 **Conservar articles.** Si un administrador elimina un usuari, la clau forana deixa el propietari de l'article a NULL. Així no es perd el coneixement publicat i ningú pot apropiar-se de l'article; no mostrem l'adreça de correu o el nom del compte eliminat. Els seus tokens, historial i preferències s'eliminen per cascada. El projecte no ha de contenir dades personals reals en articles o DNIs de prova.
 

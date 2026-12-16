@@ -33,8 +33,10 @@ La primera comanda revisa sintaxi de PHP i funcions, i prova SQL dins d'una tran
 | Tornar a entrar al mateix compte | Es recuperen preferències i les seves cerques; un altre compte no veu l'historial. |
 | Afegir, modificar i eliminar un jugador fictici | La taula i phpMyAdmin reflecteixen les operacions. |
 | Contacte amb dades buides, format incorrecte i dades vàlides | Es mostren errors, es conserven les dades, i amb SMTP configurat s'envia el missatge. |
-| Admin: llistar, promoure, retirar rol, bloquejar, desbloquejar i eliminar un usuari de prova | AJAX actualitza la llista; no es pot eliminar ni bloquejar un admin ni canviar el rol propi. |
-| Usuari normal a `?accio=usuaris` o `?accio=llistar-usuaris` | HTTP 403 (o 401 a l'API si no està autenticat). |
+| Admin: llistar, promoure, retirar rol, bloquejar, desbloquejar i eliminar un usuari de prova | El POST redirigeix al llistat actualitzat i mostra el resultat; no es pot eliminar ni bloquejar un admin ni canviar el rol propi. |
+| Usuari normal o visitant a `?accio=usuaris` | HTTP 403. |
+| Admin que obre `?accio=eliminar-usuari` per GET | HTTP 405; no elimina ningú. |
+| Admin que envia un POST sense token CSRF | HTTP 403; cap canvi a la BD. |
 | Visitar `/.env`, `/.git/config` (a l'arrel del repo), `/database/esquema.sql`, `/app/bootstrap.php` | HTTP 403/404, mai el contingut dels fitxers. |
 | Visitar `?accio=inexistent` o una ruta inexistent | HTTP 404. |
 | Aturar i reactivar MySQL al XAMPP | Error 503 mentre està aturat; la web torna a funcionar en reactivar-lo. |
@@ -58,6 +60,6 @@ Aquest document és un pla de proves, no un registre de proves ja executades.
 
 ## Comprovacions estàtiques efectuades sobre el lliurable
 
-S'han comprovat les referències de PHP a fitxers, la presència de les nou taules i de les sis fitxes SQL amb imatges existents, els camps CSRF als formularis POST, la conservació dels fitxers WebP i la sintaxi dels dos fitxers JavaScript amb `node --check`. També s'ha revisat que les capçaleres del codi PHP propi contenen l'autor i que el ZIP no inclou cap .env real.
+S'han comprovat les referències de PHP a fitxers, la presència de les nou taules i de les sis fitxes SQL amb imatges existents, els camps CSRF als formularis POST, la conservació dels fitxers WebP i la sintaxi dels fitxers JavaScript originals amb `node --check`. La versió sense AJAX elimina el fitxer usuaris.js; els formularis d’administració continuen protegits per CSRF. També s'ha revisat que les capçaleres del codi PHP propi contenen l'autor i que el ZIP no inclou cap .env real.
 
-No s'ha pogut executar PHP, MariaDB, Apache, Google ni SMTP en l'entorn de preparació del lliurable; cal executar les proves anteriors amb XAMPP per verificar la sintaxi real, les migracions i les funcionalitats en conjunt.
+Les proves de la base de dades definitiva i l’administrador han finalitzat sense errors al XAMPP. Després de simplificar l’administració, cal repetir la prova del terminal i les proves de navegador, especialment els formularis de l’admin, reCAPTCHA, cookies i SMTP.

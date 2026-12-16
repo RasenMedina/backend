@@ -12,7 +12,8 @@ $rutes = [
     'login'=>'AuthController', 'registre'=>'AuthController', 'logout'=>'AuthController',
     'llistar'=>'ArticleController', 'crear'=>'ArticleController',
     'editar'=>'ArticleController', 'eliminar'=>'ArticleController',
-    'usuaris'=>'AdminController','llistar-usuaris'=>'AdminController',
+    // El llistat és una vista PHP; les altres tres rutes reben formularis POST.
+    'usuaris'=>'AdminController',
     'eliminar-usuari'=>'AdminController','canviar-rol'=>'AdminController','bloquejar-usuari'=>'AdminController',
     'perfil'=>'PerfilController','contrasenya'=>'PerfilController','avatar'=>'PerfilController',
     'jugadors'=>'JugadorController','contacte'=>'ContacteController',
