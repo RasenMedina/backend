@@ -1,0 +1,4 @@
+# Impedim l'accés HTTP als fitxers de variables d'entorn.
+<FilesMatch "^\.env($|\.)">
+    Require all denied
+</FilesMatch>
