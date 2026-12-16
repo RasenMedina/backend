@@ -41,7 +41,8 @@ Backend/
     │   └── README2.md
     ├── P03/
     │   └── README3.md
-    └── PrjF1/
+    ├── PrjF1/
+    └── PrjF2/
 ```
 
 - `README.md`: informació general del repositori.
@@ -302,6 +303,10 @@ Durant les pràctiques intento seguir aquests criteris:
 ## PrjF1 — Validació d’usuaris i registre de sessions
 
 Implementació preparada, pendent de proves a XAMPP: registre, login, logout, hash de contrasenyes, sessions de 40 minuts d’inactivitat, cookies de sessió i CRUD d’articles amb control de propietat. Base de dades independent `pt04_rasen_medina` amb migració des de P03. Es mantenen les funcionalitats anteriors. [Documentació i proves](NF1/PrjF1/README_PrjF1.md).
+
+## PrjF2 — Miscel·lània
+
+Nova versió independent amb ordenació, preferències, cerca, Recorda’m, reCAPTCHA v2 i administració AJAX. Base `pt05_rasen_medina` amb migració des de PrjF1. Implementació pendent de proves integrades i revisió dels requisits de bloqueig i canvi de contrasenya. [Instal·lació, arquitectura i proves](NF1/PrjF2/README_PrjF2.md).
 
 ## Autoria
 

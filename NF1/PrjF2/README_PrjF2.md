@@ -1,85 +1,47 @@
-# P03 — Paginació de RAS Football
+# PrjF2 — Miscel·lània | RAS Football
 
 Autor: Rasen Medina · 2n DAW
 
-## Objectiu i decisions
+## Instal·lació (XAMPP)
 
-Mostrem notícies amb títol i cos, cinc per pàgina, mitjançant PHP, PDO i MySQL. La P02 gestiona jugadors i no disposa d'una taula d'articles; per això incorporem una base unificada amb les taules de P02 i un formulari de creació equivalent al que demana l'enunciat anterior, sense modificar la P02. L'autenticació queda per a PrjF1.
+1. Fes una còpia de seguretat del repositori i exporta pt04 des de phpMyAdmin. No cal esborrar cap base de dades.
+2. Copia la carpeta NF1/PrjF2 del paquet a Backend/NF1. Substitueix només README.md i .gitignore de l'arrel després de revisar-los.
+3. Engega Apache i MySQL. A phpMyAdmin importa primer `database/pt05_Rasen_Medina.sql` (crea la base i sis taules). Després selecciona pt05_rasen_medina i importa `database/migrar_prjf1.sql` una sola vegada. La migració exigeix destí buit i origen pt04 existent. Si falla, no repeteixis sense revisar l'error.
+4. Copia localment `PrjF1/contacte/config.php` a `PrjF2/contacte/config.php`. No el pugis a Git.
+5. Crea `config/config.php` a partir de `config/config.php.example`. A la consola de Google reCAPTCHA registra localhost amb reCAPTCHA v2 checkbox, i posa les claus corresponents. Activa cURL, mbstring i pdo_mysql a PHP. Sense claus vàlides, després de tres errors de login el CAPTCHA bloqueja l'accés (no hi ha bypass).
+6. Obre http://localhost/PractiquesPHP/Backend/NF1/PrjF2/index.php . La ruta de cookies està definida a app/session.php; adapta-la si canvies la ruta d'instal·lació.
+7. Registra dos comptes de prova. Promou només el compte destinat a administrador a phpMyAdmin, seleccionant pt05:
 
-## Estructura MVC
+```sql
+UPDATE users SET admin=1 WHERE email='admin@example.com';
+```
 
-- `index.php`: sessió, token CSRF i càrrega del controlador.
-- `database/connexio.php`: connexió PDO amb excepcions.
-- `database/pt03_Rasen_Medina.sql`: esquema unificat (cinc taules) i 12 notícies fictícies de prova.
-- `app/models/ArticleModel.php`: COUNT, SELECT paginat i INSERT.
-- `app/controllers/ArticleController.php`: validació, càlcul de pàgines, redireccions.
-- `app/funcions.php`: escapament HTML reutilitzable.
-- `views/`: HTML del llistat i del formulari, sense SQL.
-- `public/css/estils.css`: estils de RAS Football.
-- `contacte/`: formulari de contacte i enviament de correus amb PHPMailer (P01).
-- `gestio/`: gestió CRUD de jugadors mitjançant PDO i MVC (P02).
-- `views/parcials/capcalera.php`: capçalera i navegació compartides.
-- `views/parcials/peu.php`: peu de pàgina compartit.
-- `database/migrar_p02.sql`: migració de les dades de la P02 a la base de dades unificada.
+Substitueix el correu per l'adreça real del compte de prova. No utilitzis credencials reals en captures o commits.
 
-## Paginació
+## Arquitectura i justificació
 
-`COUNT(*)` recupera el total; `ceil(total / 5)` calcula les pàgines. `OFFSET = (pagina - 1) * 5` indica quants registres saltem. `LIMIT 5` limita els resultats. Ordenem per ID descendent. Validem el GET i limitem la pàgina al rang disponible. Els controls Anterior i Següent es desactiven als extrems. Si la taula és buida, redirigim al formulari.
+- `index.php`: controlador frontal, distribueix les accions. `ArticleController.php` valida preferències (POST > cookie > defecte), cerca GET i calcula pàgines. `ArticleModel.php` comparteix filtres entre COUNT i SELECT; ORDER BY usa una llista tancada, LIMIT/OFFSET són enters i LIKE utilitza paràmetres. La cerca és sobre títol i cos, no sobre camps de jugadors que no existeixen al nostre esquema.
+- `app/session.php`: sessió separada de PrjF1, regeneració d'ID, CSRF, tokens aleatoris de 32 bytes (64 caràcters hexadecimals), hash SHA-256 a la BD i cookie HttpOnly/SameSite=Lax/Secure amb HTTPS. Caducitat de 30 dies; logout revoca el token del dispositiu. Si la sessió expira per inactivitat, el recordatori vàlid permet recuperar-la. Eliminar el compte elimina els tokens amb ON DELETE CASCADE i les sessions es comproven a cada petició.
+- `AuthController.php`, `captcha.php`, `auth.vista.php`: comptador de tres errors de login per sessió, verificació remota abans de comprovar credencials, claus separades, reset del comptador quan l'autenticació té èxit. El comptador per sessió és didàctic, no un límit robust contra força bruta distribuïda.
+- `AdminController.php`, `UserModel.php`, `usuaris.vista.php`, `public/js/usuaris.js`: llista i eliminació AJAX amb fetch i JSON; 401 sense sessió, 403 sense rol o CSRF vàlid. El model impedeix eliminar admins; textContent evita interpretar HTML. No es retornen contrasenyes ni tokens. Els articles de comptes eliminats queden sense propietari (ON DELETE SET NULL), com a PrjF1.
+- `database/`: esquema independent i migració transaccional. PrjF1 no tenia data de creació dels articles: els migrats reben la data de migració, amb ID com a desempat. No inventem dates històriques. Les preferències duren un any; Recorda'm és optatiu i desmarcat per defecte.
+- `contacte/`, `gestio/`: funcionalitats heretades; no es modifiquen les pràctiques anteriors.
 
-## Execució
+## Proves manuals abans d'entregar
 
-1. Iniciar Apache i MySQL a XAMPP.
-2. Importar `database/pt03_Rasen_Medina.sql` a phpMyAdmin.
-3. Si les taules de gestió són buides, importar `database/migrar_p02.sql` per copiar les dades de P02 (sense modificar-les).
-4. Cal configurar el fitxer SMTP privat per poder enviar correus.
-5. Obrir `http://localhost/PractiquesPHP/Backend/NF1/P03/`.
+- [ ] Importació i recompte de les sis taules; comparar pt04 i pt05.
+- [ ] Ordenacions A-Z, Z-A, dates; 5/10/20 articles i persistència de cookies.
+- [ ] Cerca existent, buida, sense resultats, amb apòstrof i paginació; provar XSS.
+- [ ] Registre, duplicats, login, logout, CRUD propi i denegació d'accés a articles aliens.
+- [ ] Recorda'm: tancar navegador o eliminar només cookie de sessió; recuperar compte. Logout: comprovar que desapareix el token de BD. Provar token caducat i compte eliminat.
+- [ ] Tres errors de login; CAPTCHA absent o incorrecte denegat, vàlid permet continuar. Provar claus i connexió amb Google.
+- [ ] Admin: llistar, eliminar un compte de prova, impedir eliminar admins; usuari normal i anònim no poden accedir als endpoints directament.
+- [ ] Contacte SMTP i CRUD de jugadors.
 
-## Comprovacions realitzades a XAMPP
+## Abast i limitacions pendents
 
-S'han realitzat les proves següents durant el desenvolupament de la pràctica:
+El ZIP original de PrjF1 no implementava canvi de contrasenya, baixa/bloqueig de compte ni OAuth real. Els apunts PrjF2 descriuen revocació també en aquests fluxos: cal implementar-los i provar-los si són obligatoris a l'enunciat complet. No s'han incorporat @ToDo ni QR Manager, que apareixen com a enllaços del projecte del professor. No s'ha verificat una rúbrica separada de les captures. No és una aplicació de producció: falta limitació persistent d'intents, rotació de tokens i usuari MySQL de permisos mínims. Proves reals de MySQL, Google i SMTP pendents a XAMPP.
 
-- Paginació inicial de 12 articles distribuïts en tres pàgines (5, 5 i 2).
-- Funcionament dels botons Anterior i Següent.
-- Creació de nous articles i actualització del nombre total de pàgines.
-- Integració de la gestió de jugadors de la P02.
-- Integració del formulari de contacte de la P01.
-- Comprovació de sintaxi dels fitxers PHP mitjançant `php -l`.
-- Comprovació de la protecció XSS: el codi JavaScript introduït es mostra com a text i no s'executa.
-- Comprovació de la protecció CSRF: el servidor rebutja les peticions amb un token incorrecte.
-- Comprovació que el fitxer de configuració SMTP privat està exclòs del repositori mitjançant `.gitignore` i no apareix a l'historial de Git consultat.
+## Defensa oral
 
-Queda pendent comprovar la redirecció al formulari de creació quan no existeix cap article, utilitzant una base de dades de proves per evitar eliminar les dades originals.
-
-## Integració de les pràctiques
-
-La navegació compartida utilitza `views/parcials/capcalera.php` i `peu.php`. El contacte conserva PHPMailer; la gestió de jugadors i els articles comparteixen `database/connexio.php`. La P02 original es conserva. La migració només s’executa amb les quatre taules de gestió de destí buides. El fitxer SMTP privat no s’ha de versionar.
-
-## Seguretat de l'aplicació
-
-Durant el desenvolupament de la pràctica s'han incorporat diferents mesures de seguretat:
-
-- Consultes preparades mitjançant PDO per prevenir la injecció SQL.
-- Escapament de les dades HTML mitjançant `htmlspecialchars()` per prevenir atacs XSS.
-- Tokens CSRF associats a la sessió per protegir la creació d'articles i les operacions de creació, modificació i eliminació de jugadors.
-- Validació de les dades dels formularis al servidor.
-- Validació dels paràmetres GET de la paginació.
-- Gestió d'excepcions i registre intern dels errors.
-- Separació de la lògica, l'accés a dades i la presentació mitjançant MVC.
-- Patró POST/Redirect/GET per evitar la repetició accidental de determinades operacions.
-
-### Comprovacions funcionals
-
-S'ha comprovat el funcionament de la paginació, la inserció d'articles, el CRUD de jugadors i el formulari de contacte integrat amb PHPMailer.
-
-Els fitxers PHP propis de la pràctica han superat la comprovació de sintaxi amb `php -l`.
-
-### Futures millores
-
-- Autenticació i registre d'usuaris.
-- Emmagatzematge segur de contrasenyes amb `password_hash()`.
-- Verificació de contrasenyes amb `password_verify()`.
-- Control de permisos i propietat dels articles.
-- Protecció CSRF i limitació d'enviaments del formulari de contacte.
-- Configuració d'un usuari MySQL amb permisos limitats en un entorn de producció.
-
-Aquestes millores permetran continuar desenvolupant el projecte RAS Football en les pràctiques posteriors.
+Explica per què GET és adequat per cercar, per què POST i CSRF protegeixen operacions de canvi, per què un hash de token no és una contrasenya, per què ORDER BY necessita llista blanca, i per què ocultar un botó no és autorització. Diferencia cookie de sessió, cookie de preferències i cookie persistent.
