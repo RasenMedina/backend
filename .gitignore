@@ -38,3 +38,24 @@ Desktop.ini
 # IMPORTANT:
 # No ignorem els README.md ni els fitxers .gitkeep.
 # Tampoc ignorem les carpetes P01, P02 o P03.
+
+# Exclusions de RAS Football
+# Autor: Rasen Mediñà i Masdeu
+# Títol: Fitxers locals
+# Descripció: Exclou secrets, dependències i fitxers temporals.
+.env
+.env.*
+!.env.example
+config.php
+config.local.php
+vendor/
+node_modules/
+*.log
+*.tmp
+*.bak
+*.local.sql
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

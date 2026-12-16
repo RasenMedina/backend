@@ -1,0 +1,4 @@
+# Autor: Rasen Mediñà i Masdeu
+# Títol: Directori privat
+# Descripció: PHP pot llegir aquest directori; el navegador no.
+Require all denied

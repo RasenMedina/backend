@@ -1,316 +1,256 @@
-# Desenvolupament web en entorn servidor — DAW2
+# RAS Football — Desenvolupament web en entorn servidor
 
-Repositori de pràctiques de l'assignatura **M0613 — Desenvolupament web en entorn servidor**, del segon curs del cicle formatiu de grau superior de **Desenvolupament d'Aplicacions Web (DAW)**.
+**Autor:** Rasen Mediñà i Masdeu  
+**Curs:** 2n de Desenvolupament d'Aplicacions Web (DAW)  
+**Assignatures:** M0613 — Desenvolupament web en entorn servidor i Disseny d'interfícies web.
 
-## Objectiu
+## 1. Presentació i objectiu
 
-Aquest repositori recull les pràctiques i els exercicis que vaig fent durant el curs per aprendre PHP i el desenvolupament d'aplicacions web en entorn servidor.
+RAS Football és un projecte web acadèmic relacionat amb el futbol. La idea és oferir un espai on consultar informació de jugadors i entrenadors destacats, descobrir la història d'aquest esport i compartir opinions a través d'articles i debats. Més endavant m'agradaria ampliar-lo amb rànquings, filtres i altres funcionalitats.
 
-L'objectiu és posar en pràctica els conceptes treballats a classe, entendre com funciona el codi i anar millorant l'organització dels projectes.
+He anat construint el projecte a partir de les pràctiques de Backend i de les vistes que he desenvolupat a Disseny d'interfícies web. L'objectiu principal és aplicar el que anem aprenent a classe a un mateix projecte i entendre com es relacionen el navegador, el servidor, PHP i la base de dades.
 
-Cada pràctica té la seva pròpia carpeta i un fitxer de documentació (`README1.md`, `README2.md` o `README3.md`) on explico els objectius, l'estructura dels fitxers, els conceptes treballats i les instruccions per executar-la.
+La versió final d'aquesta fase es troba a l'arrel del repositori. La carpeta `NF1/` conserva les versions de les pràctiques anteriors per poder consultar l'evolució del codi sense modificar-les.
 
-Les pràctiques P01, P02 i P03 formen part de l’evolució de **RAS Football**, un projecte web que incorpora progressivament noves funcionalitats: contacte, gestió esportiva i notícies. Mantinc les versions de cada pràctica per poder consultar-ne l’evolució.
+## 2. Evolució de les pràctiques
 
-També utilitzo Git i GitHub per guardar els canvis i poder consultar l'evolució de cada activitat.
+| Pràctica | Treball realitzat |
+|---|---|
+| [P01 — Formularis](NF1/P01/) | Formulari de contacte amb HTML i CSS; validació de nom, correu i missatge al servidor; conservació dels camps en cas d'error; escapament HTML i enviament amb PHPMailer. Separació de la vista i la lògica. |
+| [P02 — Connexions PDO](NF1/P02/) | Creació de la base de dades relacional amb equips, jugadors, entrenadors i usuaris; connexió amb PDO, claus primàries i foranes, consultes preparades i CRUD de jugadors (crear, consultar, modificar i eliminar). |
+| [P03 — Paginació](NF1/P03/) | Primer registre i login, articles amb propietari, llistat amb SELECT i COUNT i paginació amb LIMIT/OFFSET i controls de navegació. |
+| [PrjF1 — Validació d'usuaris i registre de sessions](NF1/PrjF1/) | Consolidació del registre i l'inici i tancament de sessió, contrasenyes amb hash, comprovacions de permisos i gestió d'articles vinculats al seu autor. Integració de les funcionalitats anteriors. |
+| [PrjF2 — Miscel·lània](NF1/PrjF2/) | Ordenació, preferències, recordatori de sessió, reCAPTCHA després de tres errors, edició del perfil, administració d'usuaris, cerca i historial. Configuració amb .env, proteccions Apache i integració de les vistes Tailwind. |
 
-## Entorn de treball
+Cada carpeta és una fotografia del projecte en aquell moment. Els commits de Git permeten seguir el procés de desenvolupament i les correccions.
 
-Les eines i tecnologies que utilitzo són:
+En aquesta última fase he reunit les funcionalitats en una sola aplicació MVC amb una única base de dades per a la versió final.
 
-- **Llenguatges:** PHP, HTML i CSS.
-- **Editor:** Visual Studio Code.
-- **Servidor local:** XAMPP amb Apache.
-- **Base de dades:** MySQL/MariaDB, quan la pràctica ho requereixi.
-- **Accés a dades:** PDO (PHP Data Objects).
-- **Administració de bases de dades:** phpMyAdmin.
-- **Control de versions:** Git i GitHub.
-- **Llibreries:** PHPMailer per a l'enviament de correus electrònics.
+## 3. Funcionalitats de la versió actual
 
-## Organització del repositori
+- Portada amb fitxes de jugadors i entrenadors destacats, fotografies i informació.
+- Cercador de fitxes per nom o altres camps de text i historial de cerques.
+- Formulari de contacte amb PHPMailer, validació i missatges d'error.
+- Registre, autenticació per correu electrònic, logout i sessions.
+- Recorda'm durant 30 dies amb un token revocable.
+- reCAPTCHA v2 després de tres intents fallits d'iniciar sessió.
+- Gestió del perfil: nickname, nom complet, avatar i canvi de contrasenya.
+- Fòrum d'articles amb cerca per títol o cos, paginació, ordenació per data i alfabètica, i preferències de quantitat d'articles.
+- Creació, edició i eliminació d'articles propis; gestió CRUD del catàleg administratiu de jugadors.
+- Administració de comptes: consultar, assignar o retirar el rol, bloquejar, desbloquejar i eliminar.
+- Pàgines d'error HTTP 403, 404, 405, 500 i 503.
+
+Els rànquings complets, els comentaris del fòrum i la recuperació de contrasenya per correu són ampliacions pendents. L'accés amb Google mitjançant HybridAuth és opcional i necessita configurar el proveïdor i validar el flux; no cal per entrar amb el compte local.
+
+## 4. Estructura i organització
 
 ```text
 Backend/
-├── README.md
-├── .gitignore
-└── NF1/
-    ├── apuntsClasse/
-    ├── P01/
-    │   └── README1.md
-    ├── P02/
-    │   └── README2.md
-    ├── P03/
-    │   └── README3.md
-    ├── PrjF1/
-    └── PrjF2/
+├── NF1/                     Versions de les pràctiques
+├── README.md                Documentació general del projecte
+├── .gitignore               Exclusions de Git
+├── .htaccess                Configuració i protecció d'Apache
+├── .env.example             Plantilla de configuració (sense secrets)
+├── index.php                Punt d'entrada
+├── app/
+│   ├── bootstrap.php        Inicialització i càrrega de dependències
+│   ├── routes.php           Encaminador d'accions
+│   ├── funcions.php         Funcions comunes
+│   ├── session.php          Sessions, permisos i tokens
+│   ├── controllers/         Lògica de les peticions
+│   ├── models/              Consultes i accés a les dades
+│   └── services/            Correu i reCAPTCHA
+├── config/                  Lectura del fitxer .env
+├── database/
+│   ├── connexio.php         Connexió PDO
+│   ├── esquema.sql          Creació completa de la BD i dades de mostra
+│   └── ESQUEMA.md           Diagrama i relacions
+├── views/                   Vistes HTML/PHP i parcials reutilitzables
+├── public/                  CSS compilat, JavaScript, imatges i recursos
+├── src/                     Fitxer font de Tailwind
+├── errors/                  Vistes d'errors HTTP
+├── docs/                    Decisions de seguretat i pla de proves
+├── tests/                   Proves de sintaxi, funcions i PDO
+├── tools/                   Creació de l'administrador de demostració
+├── vendor-local/            PHPMailer inclòs per a les proves locals
+├── composer.json            Dependències opcionals de PHP
+├── package.json             Configuració del desenvolupament CSS
+└── package-lock.json        Versions de dependències de Node.js
 ```
 
-- `README.md`: informació general del repositori.
-- `.gitignore`: indica quins fitxers no s'han de pujar a GitHub, com ara configuracions privades i fitxers temporals.
-- `NF1/`: conté les activitats del primer nucli formatiu.
-- `apuntsClasse/`: apunts i exemples treballats a classe.
-- `P01/`, `P02/` i `P03/`: carpetes de les diferents pràctiques.
+El fitxer `.env` es crea localment a l'arrel. No forma part del repositori.
 
-L'estructura s'anirà ampliant a mesura que treballem nous continguts i activitats.
+## 5. Decisions tècniques i justificació
 
-## Estat de les pràctiques
-
-| Pràctica | Tema | Estat |
-| --- | --- | --- |
-| [P01](NF1/P01/README1.md) | Formulari de contacte amb PHP, validacions i PHPMailer | Completada i provada |
-| [P02](NF1/P02/README2.md) | Connexions PDO, MVC i CRUD de jugadors | Completada i provada |
-| [P03](NF1/P03/README3.md) | Articles, paginació i integració | Funcionalitats principals completades i provades |
-| [PrjF1](NF1/PrjF1/README_PrjF1.md) | Validació d’usuaris i registre de sessions | Implementació pendent de proves |
-
-### P01 — Formulari de contacte amb PHP i PHPMailer
-
-En aquesta pràctica he creat un formulari amb els camps nom, correu electrònic i missatge.
-
-El formulari valida les dades amb PHP, mostra els errors quan algun camp és incorrecte i conserva els valors introduïts perquè l'usuari els pugui corregir.
-
-També he separat la lògica PHP de la vista HTML i he utilitzat PHPMailer per enviar els missatges mitjançant SMTP.
-
-He comprovat el funcionament de les validacions i l'enviament real de correus amb Gmail des de l'entorn local de XAMPP.
-
-La pràctica utilitza uns estils CSS amb colors blau, blanc i gris, inspirats en el projecte RAS Football.
-
-La documentació completa es troba al [README de la P01](NF1/P01/README1.md).
-
-### P02 — Connexions PDO i gestió de jugadors
-
-En aquesta pràctica he ampliat RAS Football amb una aplicació de gestió de jugadors connectada a MySQL mitjançant PDO.
-
-He implementat les quatre operacions CRUD:
-
-| Operació | Funcionalitat | Estat |
-| --- | --- | --- |
-| CREATE | Afegir jugadors | Implementada i provada |
-| READ | Consultar jugadors i els seus equips | Implementada i provada |
-| UPDATE | Modificar jugadors | Implementada i provada |
-| DELETE | Eliminar jugadors | Implementada i provada |
-
-He organitzat el codi seguint el patró MVC (Model-Vista-Controlador):
-
-- **Model:** `JugadorModel.php`, accés a les dades mitjançant PDO i consultes preparades.
-- **Vista:** `jugadors.vista.php`, presentació HTML, formularis i missatges.
-- **Controlador:** `JugadorController.php`, processament de peticions, validació i coordinació entre model i vista.
-- **Punt d'entrada:** `gestio/index.php`, inici de sessió, preparació del token CSRF i càrrega del controlador.
-
-La base de dades `Pt02_Rasen_Medina` conté les taules `equips`, `jugadors`, `entrenadors` i `users`. Els jugadors es relacionen amb els equips mitjançant la clau forana `equip_id`. La taula `users` queda preparada per a futures funcionalitats; encara no s'ha implementat el registre ni l'autenticació d'usuaris.
-
-He incorporat validacions al servidor, consultes preparades, escapament de dades HTML, protecció CSRF als formularis de creació, modificació i eliminació, confirmació abans d'eliminar i registre d'errors tècnics al servidor. Després de les operacions correctes, l'aplicació redirigeix el navegador i mostra un missatge de confirmació.
-
-He comprovat la connexió, el llistat amb els equips, les quatre operacions CRUD, la detecció de DNI duplicats i la sintaxi dels fitxers PHP revisats.
-
-La documentació completa es troba al [README de la P02](NF1/P02/README2.md).
-
-### P03 — Paginació i integració del projecte RAS Football
-
-#### Objectiu
-
-He implementat un sistema de paginació d'articles emmagatzemats en una base de dades MySQL mitjançant PHP i PDO, mantenint les funcionalitats desenvolupades en les pràctiques anteriors.
-
-Aquesta pràctica consolida RAS Football com un projecte evolutiu que integra el formulari de contacte, la gestió de jugadors i la publicació de notícies.
-
-#### Funcionalitats implementades
-
-- Visualització de notícies amb títol i cos.
-- Paginació de cinc articles per pàgina.
-- Càlcul automàtic del nombre total de pàgines.
-- Navegació mitjançant els botons Anterior i Següent.
-- Validació del número de pàgina sol·licitat.
-- Formulari de creació de nous articles.
-- Ordenació dels articles per identificador descendent.
-- Integració del formulari de contacte desenvolupat a la P01.
-- Integració de les operacions CRUD de jugadors desenvolupades a la P02.
-- Capçalera, navegació i peu de pàgina compartits.
-- Unificació de les bases de dades del projecte.
-
-#### Base de dades
-
-La pràctica utilitza la base de dades `pt03_rasen_medina`, formada per les taules següents:
-
-| Taula | Finalitat |
+| Decisió | Motiu |
 |---|---|
-| `articles` | Emmagatzematge de les notícies del club. |
-| `jugadors` | Informació dels jugadors. |
-| `equips` | Informació dels equips. |
-| `entrenadors` | Informació dels entrenadors. |
-| `users` | Preparació per a la futura autenticació d'usuaris. |
+| Patró MVC i punt d'entrada únic | Separar les responsabilitats facilita entendre, provar i mantenir el codi. El controlador valida i coordina; el model consulta la BD; la vista presenta les dades. |
+| PDO i consultes preparades | Evita concatenar dades d'usuari a l'SQL i redueix el risc d'injecció. Els camps d'ordenació es trien d'una llista tancada. |
+| GET i POST | GET per a consultes, cerques i paginació; POST per a operacions que canvien dades. La redirecció posterior a un POST evita repetir-lo en actualitzar la pàgina. |
+| Administració sense AJAX | He prioritzat formularis PHP normals per consolidar els conceptes treballats a Backend. Les operacions continuen verificades al servidor. |
+| Una BD completa per a l'aplicació final | Facilita la instal·lació: l'SQL crea les nou taules sense dependre de les bases de dades de les pràctiques antigues. Les versions anteriors es conserven com a referència. |
+| Articles amb propietari | Els visitants poden llegir els articles i els usuaris autenticats gestionen els seus. Abans d'editar o eliminar es comprova el propietari al servidor. |
+| Eliminació d'usuaris | Conservo les publicacions amb `user_id = NULL` (ON DELETE SET NULL) perquè no es perdin els debats. Ningú més no n'adquireix la propietat. Els tokens, les preferències i l'historial associats s'eliminen per cascada. |
+| Contrasenyes i recordatori | Faig servir `password_hash()` i `password_verify()`. Recorda'm utilitza un token aleatori, del qual només es desa el hash a la BD; no conserva la contrasenya. |
+| Validació i seguretat | Valido al servidor encara que hi hagi validació HTML/JS. Escapo la sortida amb `htmlspecialchars()`, protegeixo els formularis amb CSRF i comprovo el rol a la BD. |
+| Configuració privada i rutes | Les credencials són a `.env`, exclòs de Git i protegit per Apache. `BASE_PATH` s'utilitza per als fitxers i `BASE_URL` per als enllaços; eviten dependre del nom de la carpeta. |
 
-Es conserva la base de dades original de la P02 i s'incorpora un script de migració per traslladar les dades a la base de dades unificada.
+El catàleg de perfils destacats i el CRUD de jugadors són dues funcions diferents. He conservat el DNI del model de pràctiques per exercitar restriccions i validacions, però els registres de prova han de ser ficticis: no cal inventar ni publicar dades personals de futbolistes reals.
 
-#### Conceptes treballats
+### Decisions de disseny
 
-- Arquitectura MVC.
-- Separació de responsabilitats.
-- Connexions PDO.
-- Consultes SQL preparades.
-- `COUNT(*)`, `LIMIT`, `OFFSET` i `ORDER BY`.
-- Càlcul de pàgines mitjançant `ceil()`.
-- Validació de paràmetres GET i dades POST.
-- Sessions PHP i tokens CSRF.
-- Protecció contra XSS i injecció SQL.
-- Patró POST/Redirect/GET.
-- Reutilització de components HTML i CSS.
-- Integració progressiva de funcionalitats.
+He volgut que la web tingui una identitat visual coherent amb la temàtica futbolística. Utilitzo el blau fosc corporatiu de RAS Football, el blanc i els grisos clars per diferenciar les seccions i mantenir una lectura còmoda. El logotip, la capçalera, el menú i el peu de pàgina són comuns a les vistes.
 
-#### Organització de la P03
+Les vistes de portada i autenticació parteixen del treball de Disseny d'interfícies amb Tailwind CSS. Les fitxes tenen fotografies i targetes en quadrícula, amb un disseny adaptable a diferents amplades. He volgut prioritzar una navegació senzilla, una jerarquia visual clara, formularis amb etiquetes, text alternatiu a les imatges i focus de teclat visible. Les vistes de gestió mantenen els colors i utilitzen taules i formularis funcionals.
+
+No pretenc que aquesta fase sigui una web de producció acabada; la finalitat és que les funcionalitats es puguin provar i que el disseny i la lògica estiguin integrats.
+
+## 6. Instal·lació pas a pas (Windows / XAMPP)
+
+### 6.1. Requisits
+
+- **XAMPP amb PHP 8.1 o superior**, Apache i MySQL/MariaDB. [Descàrrega de XAMPP](https://www.apachefriends.org/).
+- PHP amb extensions PDO MySQL, mbstring, cURL, fileinfo i OpenSSL habilitades.
+- Git (opcional si es descarrega un ZIP) i Visual Studio Code (opcional per revisar el codi).
+
+Per executar el projecte no cal Node.js ni Composer: el CSS està compilat i la biblioteca PHPMailer necessària per al correu local està inclosa. Composer és recomanable per actualitzar les dependències i necessari per configurar l'accés social opcional.
+
+### 6.2. Descarregar el projecte
+
+Opció A: des del repositori de GitHub, prémer **Code → Download ZIP**, descomprimir-lo i col·locar el contingut a:
 
 ```text
-P03/
-├── app/
-│   ├── controllers/ArticleController.php
-│   ├── models/ArticleModel.php
-│   └── funcions.php
-├── contacte/                 # Formulari i PHPMailer (P01)
-├── database/
-│   ├── connexio.php
-│   ├── pt03_Rasen_Medina.sql
-│   └── migrar_p02.sql
-├── gestio/                   # CRUD de jugadors (P02)
-├── public/css/estils.css
-├── views/
-│   ├── articles.vista.php
-│   ├── crear.vista.php
-│   └── parcials/
-│       ├── capcalera.php
-│       └── peu.php
-├── index.php
-└── README3.md
+C:\xampp\htdocs\PractiquesPHP\Backend
 ```
 
-Aquest arbre mostra els components principals, no tots els fitxers. El punt d'entrada `index.php` prepara la sessió i el token CSRF i carrega el controlador. El model executa les consultes; el controlador valida les peticions i calcula la paginació; les vistes presenten les dades sense executar SQL. Els parcials permeten reutilitzar la navegació i el peu de pàgina. La gestió de jugadors i les notícies comparteixen la connexió PDO de la P03.
+Opció B: amb Git Bash, si Git està instal·lat:
 
-#### Lògica de la paginació
+```bash
+mkdir -p /c/xampp/htdocs/PractiquesPHP
+cd /c/xampp/htdocs/PractiquesPHP
+git clone https://github.com/RasenMedina/backend.git Backend
+```
 
-| Concepte | Funció |
-| --- | --- |
-| `COUNT(*)` | Comptar tots els articles. |
-| `ceil($total / 5)` | Arrodonir cap amunt el nombre de pàgines. |
-| `($pagina - 1) * 5` | Calcular l'OFFSET, és a dir, els registres que cal saltar. |
-| `LIMIT 5` | Recuperar com a màxim cinc articles. |
-| `ORDER BY id DESC` | Mostrar primer els articles més recents segons l'identificador. |
+Si el repositori és privat, cal que el professor tingui permisos de lectura i iniciï sessió a GitHub amb el compte autoritzat. En aquest cas s'ha de demanar accés a l'autor pel canal de l'assignatura.
 
-Amb els 12 articles inicials, el resultat és de tres pàgines: 5, 5 i 2 articles, amb desplaçaments de 0, 5 i 10 registres. Si no s'indica cap pàgina, es parteix de la primera; el controlador valida el valor rebut per GET i el limita al rang disponible. Els controls Anterior i Següent es desactiven als extrems. Si no hi ha articles, la lògica preveu redirigir al formulari de creació.
+Comprovar que `Backend/index.php` es troba directament en aquesta carpeta, no dins d'una segona carpeta creada en descomprimir.
 
-#### Comprovacions realitzades
+### 6.3. Iniciar el servidor i crear la base de dades
 
-- Paginació inicial de 12 articles i funcionament dels controls de navegació.
-- Creació de nous articles i actualització del recompte.
-- Funcionament del CRUD de jugadors i del contacte integrat, segons les proves locals realitzades.
-- Comprovació de sintaxi dels 19 fitxers PHP propis revisats amb `php -l`.
-- Prova XSS: el JavaScript introduït en un article es mostra com a text i no s'executa.
-- Rebuig d'una petició de creació no vàlida durant la prova de CSRF.
-- Verificació que `contacte/config.php` està ignorat per Git, no està versionat i no apareix a l'historial consultat.
+1. Obrir el panell de XAMPP i iniciar **Apache** i **MySQL**.
+2. Obrir [http://localhost/phpmyadmin/](http://localhost/phpmyadmin/).
+3. Des de la pàgina inicial de phpMyAdmin, entrar a **Importar**, seleccionar `Backend/database/esquema.sql` i executar-lo.
+4. Comprovar que s'ha creat la BD `pt05_rasen_medina` amb aquestes nou taules:
 
-Queda pendent confirmar la redirecció amb una base de dades sense articles en un entorn de proves. Aquestes comprovacions no constitueixen una auditoria completa de seguretat.
+   `equips`, `jugadors`, `entrenadors`, `users`, `articles`, `remember_tokens`, `user_settings`, `search_history` i `featured_profiles`.
 
-La documentació detallada es troba al [README de la P03](NF1/P03/README3.md).
+El fitxer crea l'estructura completa i incorpora sis fitxes destacades, cinc articles i tres equips de mostra. No cal importar cap altra base. Si ja existeix una BD amb dades, exportar-la abans de fer canvis. L'SQL no elimina taules ni fa migracions automàtiques de columnes d'esquemes antics.
 
-## Seguretat del projecte
+Alternativament, es pot importar des de Git Bash, situant-se dins de Backend:
 
-| Mesura | Finalitat |
-| --- | --- |
-| Validació al servidor | Rebutjar dades incorrectes abans de processar-les. |
-| Consultes preparades PDO | Evitar que les dades dels usuaris s'interpretin com a instruccions SQL. |
-| `htmlspecialchars()` | Escapar les dades en la sortida HTML i reduir el risc de XSS. |
-| Tokens CSRF associats a la sessió | Protegir la creació d'articles i les operacions de modificació de dades del CRUD de jugadors. |
-| POST/Redirect/GET | Evitar la repetició accidental d'operacions en refrescar la pàgina. |
-| Excepcions i registre d'errors | Gestionar errors tècnics sense exposar informació sensible. |
-| `.gitignore` | Excloure configuracions privades no versionades. |
+```bash
+/c/xampp/mysql/bin/mysql.exe -u root --default-character-set=utf8mb4 < database/esquema.sql
+```
 
-La P03 encara no disposa d'autenticació ni d'autorització d'usuaris. Els tokens CSRF no substitueixen el control de permisos. El projecte està pensat per a XAMPP en local, no per publicar-lo directament a Internet. La protecció CSRF i la limitació d'enviaments del contacte, així com un usuari MySQL amb permisos limitats, són millores futures.
+Si MySQL té contrasenya, utilitzar l'opció `-p` i introduir-la quan la demani.
 
-## Com executar les pràctiques
+### 6.4. Configurar l'entorn
 
-Per executar els projectes en local utilitzo XAMPP.
+Copiar `.env.example` a un fitxer nou amb el nom exacte `.env` (sense extensió .txt). Des de Git Bash:
 
-1. Instal·lar XAMPP i tenir PHP disponible.
-2. Situar el repositori a la carpeta:
+```bash
+cp -n .env.example .env
+```
 
-   `C:\xampp\htdocs\PractiquesPHP\Backend\`
+Configuració de la base de dades en una instal·lació local habitual de XAMPP:
 
-3. Iniciar **Apache** des del panell de control de XAMPP.
-4. Obrir al navegador la ruta de la pràctica que es vulgui executar.
+```ini
+DB_HOST="127.0.0.1"
+DB_PORT="3306"
+DB_NAME="pt05_rasen_medina"
+DB_USER="root"
+DB_PASSWORD=""
+```
 
-Per exemple, per accedir a la P01:
+Si la configuració de MySQL és diferent, adaptar els valors. Aquesta configuració root sense contrasenya és només per a l'entorn acadèmic local.
 
-`http://localhost/PractiquesPHP/Backend/NF1/P01/`
+Perquè funcionin els serveis externs:
 
-5. Iniciar MySQL/MariaDB només si la pràctica necessita una base de dades.
-6. Consultar el README corresponent de cada pràctica per comprovar si cal alguna configuració addicional.
+- **reCAPTCHA:** crear unes claus pròpies de reCAPTCHA v2 de tipus casella per al domini `localhost` a la [consola de reCAPTCHA](https://www.google.com/recaptcha/admin/create). Posar la clau del lloc a `RECAPTCHA_SITE_KEY`, la secreta a `RECAPTCHA_SECRET_KEY` i el domini a `RECAPTCHA_HOSTNAME="localhost"`. Es necessita connexió a Internet. Si no hi ha claus vàlides, els accessos inicials normals estan disponibles, però després de tres errors no es podrà superar el CAPTCHA fins a configurar-lo.
+- **PHPMailer:** configurar `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` i `SMTP_TO`. Per Gmail amb SMTP, es pot utilitzar una contrasenya d'aplicació pròpia si el compte ho permet. No s'ha de posar la contrasenya habitual del compte. Sense configuració SMTP vàlida es poden provar les validacions del formulari, però no el lliurament del correu.
+- **Google OAuth (opcional):** deixar les variables `GOOGLE_...` buides si només es vol provar el registre i el login local. Per activar-lo, instal·lar Composer, executar `composer install`, crear un client OAuth per a web i autoritzar l'URI exacta `http://localhost/PractiquesPHP/Backend/index.php?accio=google`. Configurar els tres valors al .env. Cal verificar el flux al proveïdor; no s'inclouen claus ni comptes externs.
 
-### Execució de la P01
+No compartir el fitxer .env, les claus o els exports que continguin comptes. Cada persona que prova els serveis externs ha d'utilitzar les seves credencials locals.
 
-1. Iniciar Apache.
-2. Copiar `NF1/P01/config.php.example` a `NF1/P01/config.php` i configurar localment les credencials SMTP i el destinatari.
-3. Obrir `http://localhost/PractiquesPHP/Backend/NF1/P01/`.
+### 6.5. Crear l'administrador de demostració
 
-### Execució de la P02
+Obrir Git Bash a la carpeta Backend i executar:
 
-1. Iniciar Apache i MySQL des de XAMPP.
-2. Importar `NF1/P02/database/Pt02_Rasen_Medina.sql` amb phpMyAdmin.
-3. Configurar la connexió local amb MySQL.
-4. Obrir `http://localhost/PractiquesPHP/Backend/NF1/P02/gestio/`.
+```bash
+/c/xampp/php/php.exe tools/crear-admin.php --demo
+```
 
-### Execució de la P03 (versió integrada)
+Credencials de demostració per revisar la pràctica, només per a localhost:
 
-1. Iniciar Apache i MySQL des de XAMPP.
-2. En una instal·lació nova, importar `NF1/P03/database/pt03_Rasen_Medina.sql` amb phpMyAdmin. L'esquema incorpora les cinc taules i 12 articles ficticis de prova.
-3. Si es volen recuperar les dades de la P02, comprovar que la base original existeix i que les quatre taules de gestió de destí estan buides abans d'executar `NF1/P03/database/migrar_p02.sql`. No repetir la migració sobre dades existents. Fer una còpia de seguretat abans de qualsevol importació sobre una base existent.
-4. Revisar la configuració PDO de `NF1/P03/database/connexio.php`.
-5. Configurar el fitxer SMTP privat `NF1/P03/contacte/config.php` per activar l'enviament de correus, seguint la plantilla i la configuració de la P01.
-6. Accedir a l'aplicació:
+| Camp | Valor |
+|---|---|
+| Correu | `admin@rasfootball.test` |
+| Contrasenya | `RasDemoAdmin2026!` |
 
-| Secció | Ruta local |
-| --- | --- |
-| Notícies | `http://localhost/PractiquesPHP/Backend/NF1/P03/` |
-| Jugadors | `http://localhost/PractiquesPHP/Backend/NF1/P03/gestio/` |
-| Contacte | `http://localhost/PractiquesPHP/Backend/NF1/P03/contacte/` |
+El script genera el hash de la contrasenya i assigna el rol d'administrador. No sobreescriu un compte existent. No s'ha d'utilitzar aquest compte de contrasenya pública si es publica el projecte a Internet.
 
-No cal tornar a importar l'esquema ni executar la migració si la base unificada ja està configurada correctament.
+### 6.6. Obrir el projecte
 
-### Configuracions privades
+- [Portada de RAS Football](http://localhost/PractiquesPHP/Backend/)
+- [Iniciar sessió o crear compte](http://localhost/PractiquesPHP/Backend/index.php?accio=login)
+- [Fòrum d'articles](http://localhost/PractiquesPHP/Backend/index.php?accio=llistar)
+- [Gestió de jugadors](http://localhost/PractiquesPHP/Backend/index.php?accio=jugadors) — requereix autenticació.
+- [Perfil](http://localhost/PractiquesPHP/Backend/index.php?accio=perfil) — requereix autenticació.
+- [Gestió d'usuaris](http://localhost/PractiquesPHP/Backend/index.php?accio=usuaris) — només administrador.
+- [Contacte](http://localhost/PractiquesPHP/Backend/index.php?accio=contacte)
 
-Algunes pràctiques necessiten dades de configuració, com ara credencials per connectar-se a un servidor SMTP.
+Si es canvia la ubicació de la carpeta, cal adaptar l'URL de localhost i, si es configura OAuth, la URI de retorn. No cal modificar tots els enllaços del codi.
 
-Aquestes dades es guarden en fitxers locals que no es pugen a GitHub.
+## 7. Comprovacions per a l'avaluació
 
-Per exemple, la P01 inclou el fitxer `config.php.example`, que serveix de plantilla per crear el fitxer privat `config.php`.
+Des de la carpeta arrel del projecte:
 
-El `.gitignore` evita que aquest fitxer de configuració privat s'afegeixi accidentalment al repositori, sempre que no estigui versionat prèviament.
+```bash
+/c/xampp/php/php.exe tests/proves.php --bdd
+```
 
-Les credencials de connexió a MySQL també s’han de mantenir fora del repositori quan siguin privades.
+Aquesta comanda revisa la sintaxi PHP, funcions comunes i operacions PDO dins d'una transacció que finalitza amb rollback.
 
-## Criteris de treball
+Per fer una demostració al navegador:
 
-Durant les pràctiques intento seguir aquests criteris:
+1. Obrir la portada, cercar una fitxa i consultar l'historial.
+2. Crear un compte fictici i provar els errors de registre i autenticació.
+3. Crear sis articles propis. Seleccionar cinc articles per pàgina i comprovar la pàgina següent, l'ordenació i la cerca.
+4. Afegir, modificar i eliminar un jugador fictici; comprovar els canvis a phpMyAdmin.
+5. Marcar Recorda'm, comprovar la recuperació de sessió i posteriorment tancar-la per revocar el token.
+6. Amb reCAPTCHA configurat, fer tres intents fallits i comprovar que el quart accés requereix un CAPTCHA vàlid.
+7. Actualitzar les dades del perfil, l'avatar i la contrasenya.
+8. Entrar amb l'administrador de demostració, llistar usuaris i gestionar un segon compte de prova. Confirmar que un usuari normal no pot obrir el panell.
+9. Amb SMTP configurat, enviar un missatge de contacte i comprovar-ne la recepció.
+10. Comprovar que `.env` no és accessible per HTTP i que les rutes inexistents mostren l'error 404.
 
-- Separar la lògica PHP de la vista HTML quan sigui possible.
-- Organitzar el codi en diferents fitxers segons la seva funció.
-- Aplicar MVC per separar l’accés a dades, la lògica i la presentació.
-- Utilitzar PDO i consultes preparades per treballar amb bases de dades relacionals.
-- Protegir les operacions que modifiquen dades mitjançant tokens CSRF.
-- Afegir comentaris que m'ajudin a entendre el funcionament del codi.
-- Validar les dades rebudes dels formularis des del servidor.
-- Mostrar les dades de manera segura per evitar que s'interpreti codi HTML introduït per l'usuari.
-- No publicar contrasenyes ni altres dades privades.
-- Utilitzar Git amb missatges de commit que expliquin els canvis realitzats.
-- Provar les funcionalitats abans de donar una pràctica per acabada.
-- Revisar els requisits dels enunciats de cada activitat.
+**Estat de les proves:** s'ha verificat a XAMPP la creació de les nou taules, la connexió PDO, la sintaxi i les proves automatitzades amb resultat sense errors, la creació del compte administrador, la visualització de la portada i l'accés al panell d'administració sense AJAX. Les proves de navegador de tots els botons, de serveis externs i d'autenticació persistent s'han de repetir en l'entorn on s'instal·li el projecte. Aquest README no acredita que aquestes darreres proves s'hagin completat.
 
-## PrjF1 — Validació d’usuaris i registre de sessions
+## 8. Documentació i configuració de seguretat
 
-Implementació preparada, pendent de proves a XAMPP: registre, login, logout, hash de contrasenyes, sessions de 40 minuts d’inactivitat, cookies de sessió i CRUD d’articles amb control de propietat. Base de dades independent `pt04_rasen_medina` amb migració des de P03. Es mantenen les funcionalitats anteriors. [Documentació i proves](NF1/PrjF1/README_PrjF1.md).
+- [Esquema de la base de dades](database/ESQUEMA.md)
+- [Pla detallat de proves](docs/PROVES.md)
+- [Decisions de seguretat i configuració Apache/PHP](docs/SEGURETAT.md)
+- [Documentació específica de l'última pràctica](NF1/PrjF2/README_PrjF2.md)
 
-## PrjF2 — Miscel·lània
+La configuració Apache restringeix l'accés a carpetes internes, fitxers ocults, SQL i credencials; PHP mostra els errors genèrics a l'usuari i conserva els detalls tècnics al servidor. Si una regla no funciona, cal revisar a Apache `AllowOverride` i `mod_rewrite` abans d'eliminar proteccions. Aquesta aplicació és per a ús acadèmic local, no una configuració auditada de producció.
 
-Nova versió independent amb ordenació, preferències, cerca, Recorda’m, reCAPTCHA v2 i administració AJAX. Base `pt05_rasen_medina` amb migració des de PrjF1. Implementació pendent de proves integrades i revisió dels requisits de bloqueig i canvi de contrasenya. [Instal·lació, arquitectura i proves](NF1/PrjF2/README_PrjF2.md).
+Per modificar el disseny, és opcional instal·lar Node.js i executar `npm ci` i `npm run build` a l'arrel. El resultat CSS compilat ja està al repositori.
 
-## Autoria
+## 9. Autoria i contacte
 
-**Rasen Medina** — Alumne de 2n de DAW.
+**Rasen Mediñà i Masdeu**, alumne de 2n de DAW.
 
-Repositori acadèmic per guardar les pràctiques i seguir el meu aprenentatge en desenvolupament web en entorn servidor.
+Si hi ha dificultats per accedir al repositori, configurar l'entorn o provar una funcionalitat, es pot contactar amb mi pel canal habitual de l'assignatura o a través del Moodle del centre. El formulari de contacte del projecte també està disponible si s'ha configurat el servidor de correu.
 
+La biblioteca PHPMailer i altres dependències mantenen l'autoria i les llicències originals. Les fonts de les fotografies i la informació de les fitxes s'indiquen dins del projecte; abans de publicar-lo fora de l'entorn acadèmic caldria revisar-ne els drets i completar les dades pendents.
