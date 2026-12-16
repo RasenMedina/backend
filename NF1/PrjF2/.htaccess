@@ -1,4 +1,40 @@
-# Impedim l'accés HTTP als fitxers de variables d'entorn.
-<FilesMatch "^\.env($|\.)">
+# Autor: Rasen Mediñà i Masdeu
+# Títol: Protecció Apache
+# Descripció: Defineix l'entrada, evita llistats i protegeix dades privades.
+DirectoryIndex index.php
+Options -Indexes
+
+# La regla no depèn de la ruta on s'instal·li el projecte.
+<FilesMatch "(?i)(^\.|\.(sql|log|ini|bak|lock)$|^config(\.local)?\.php$|^composer\.json$|^package(-lock)?\.json$)">
     Require all denied
 </FilesMatch>
+
+# Les URL inexistents passen pel controlador i reben un 404 real.
+# Les peticions a fitxers i directoris existents continuen funcionant normalment.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Deneguem tot segment ocult, també .git/config.
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule ^(app|config|database|views|tools|tests|docs|vendor|vendor-local|src|errors)(/|$) - [F,L,NC]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php?accio=error404 [L]
+</IfModule>
+
+# Missatges d'Apache (quan la petició encara no ha arribat al PHP).
+# Les pantalles completes de l'aplicació són a errors/.
+ErrorDocument 403 "Acces no autoritzat - RAS Football."
+ErrorDocument 404 "Pagina no trobada - RAS Football."
+ErrorDocument 500 "Error intern - RAS Football."
+ErrorDocument 503 "Servei temporalment no disponible - RAS Football."
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Segona barrera davant l'accés HTTP al repositori Git.
+<IfModule mod_alias.c>
+    RedirectMatch 403 "(?i)/\.git(?:/|$)"
+</IfModule>

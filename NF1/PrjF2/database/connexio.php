@@ -1,11 +1,22 @@
 <?php
-// Autor: Rasen Medina | Connexió PDO de la PrjF2.
+/**
+ * Autor: Rasen Mediñà i Masdeu
+ * Títol: Connexió PDO
+ * Descripció: Reutilitza una connexió per petició amb MySQL/MariaDB.
+ */
 function connectarBD(): PDO
 {
-    // Credencials locals de XAMPP; no són adequades per a producció.
-    return new PDO('mysql:host=127.0.0.1;dbname=pt05_rasen_medina;charset=utf8mb4', 'root', '', [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, // Llança excepcions.
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, // Files associatives.
-        PDO::ATTR_EMULATE_PREPARES => false // Consultes preparades natives.
-    ]);
+    static $pdo = null;
+    if ($pdo === null) {
+        // DSN: servidor, port, nom de la base de dades i codificació.
+        $dsn = 'mysql:host=' . env('DB_HOST','127.0.0.1')
+             . ';port=' . env('DB_PORT','3306')
+             . ';dbname=' . env('DB_NAME','pt05_rasen_medina') . ';charset=utf8mb4';
+        $pdo = new PDO($dsn, env('DB_USER','root'), env('DB_PASSWORD'), [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]);
+    }
+    return $pdo;
 }

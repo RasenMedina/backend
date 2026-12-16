@@ -1,0 +1,28 @@
+/* Autor: Rasen Mediñà i Masdeu | Títol: Accessibilitat | Descripció: Focus, salt al contingut i fitxes. */
+
+        .skip-link { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+        .skip-link:focus { position: fixed; left: 1rem; top: 1rem; width: auto; height: auto; overflow: visible; z-index: 1000; padding: .75rem 1rem; background: white; color: #123D68; border: 3px solid #123D68; border-radius: .5rem; }
+        :where(a, button, input, select, textarea):focus-visible { outline: 3px solid #F4B942; outline-offset: 3px; }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+        /* Enllaços interns: la secció de destinació no queda enganxada al límit superior. */
+        [id] { scroll-margin-top: 1.5rem; }
+        /* Les imatges mantenen una retallada uniforme i no deformen els retrats. */
+        .portrait { width: 100%; height: 12rem; object-fit: cover; object-position: center 25%; border-radius: .75rem; }
+        /* La quadrícula de dades usa columnes flexibles i no obliga a fer scroll lateral. */
+        .fact-list { display: grid; grid-template-columns: minmax(0,1fr); gap: .4rem; }
+        .fact-list dt { font-weight: 700; }
+        .fact-list dd { margin: 0 0 .35rem; overflow-wrap: anywhere; }
+        /* El fòrum creix juntament amb la columna esquerra en pantalles grans. */
+        @media (min-width: 1024px) { .forum-column { height: 100%; } }
+        /* Millora de la visibilitat del logotip en el mode d'alt contrast. */
+        @media (forced-colors: active) {
+            /* Conservem els colors corporatius i el fons clar del logotip. */
+            .logo-ras {
+                forced-color-adjust: none;
+                background-color: #f1f5f9;
+                border-radius: 0.5rem;
+            }
+        }
+    
+/* Si el botó de cerca rep focus amb el teclat, el fem visible. */
+.visually-hidden:focus { position: static; width:auto; height:auto; margin:4px 0; clip:auto; overflow:visible; white-space:normal; padding:4px 8px; }

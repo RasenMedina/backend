@@ -1,3 +1,0 @@
-<?php
-// Clau pública i secreta de reCAPTCHA v2. Copia a config.php (ignorat per Git).
-return ['site_key'=>'','secret_key'=>''];

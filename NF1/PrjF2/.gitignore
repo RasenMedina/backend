@@ -1,0 +1,19 @@
+# Autor: Rasen Mediñà i Masdeu
+# Títol: Fitxers locals
+# Descripció: Exclou secrets, dependències i fitxers temporals.
+.env
+.env.*
+!.env.example
+config.php
+config.local.php
+vendor/
+node_modules/
+*.log
+*.tmp
+*.bak
+*.local.sql
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

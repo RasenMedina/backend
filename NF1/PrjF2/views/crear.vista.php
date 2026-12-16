@@ -1,17 +1,20 @@
 <?php
-// Autor: Rasen Medina | PrjF2.
-// Reutilitzem la capçalera i la navegació de tota la P03.
+/**
+ * Autor: Rasen Mediñà i Masdeu
+ * Títol: Vista d’edició d’articles
+ * Descripció: Formulari compartit per crear i modificar un article.
+ */
+// Capçalera i navegació compartides.
 $titolPagina = $accio === 'editar' ? 'Editar article' : 'Afegir article';
-$rutaBase = '';
-require __DIR__ . '/parcials/capcalera.php';
+require BASE_PATH . '/views/parcials/capcalera.php';
 ?>
-<main class="contenidor">
+<main id="main" class="contenidor">
     <h1><?= escapar($titolPagina) ?></h1>
     <p>Introdueix el títol i el cos de la notícia.</p>
     <?php if (isset($errors['general'])): ?>
         <p class="error"><?= escapar($errors['general']) ?></p>
     <?php endif; ?>
-    <form action="index.php?accio=<?= escapar($accio) ?>&amp;id=<?= (int)$id ?>" method="POST">
+    <form action="<?= escapar(url($accio,['id'=>(int)$id])) ?>" method="POST">
         <!-- Token de sessió per validar la petició al controlador. -->
         <input type="hidden" name="csrf_token" value="<?= escapar($_SESSION['csrf_token']) ?>">
         <label for="titol">Títol</label>
@@ -23,5 +26,5 @@ require __DIR__ . '/parcials/capcalera.php';
         <?php if (isset($errors['cos'])): ?><p class="error"><?= escapar($errors['cos']) ?></p><?php endif; ?>
         <button type="submit">Desar article</button>
     </form>
-    <p><a href="index.php">Tornar al llistat</a></p>
-</main><?php require __DIR__ . '/parcials/peu.php'; ?>
+    <p><a href="<?= escapar(url('llistar')) ?>">Tornar al llistat</a></p>
+</main><?php require BASE_PATH . '/views/parcials/peu.php'; ?>

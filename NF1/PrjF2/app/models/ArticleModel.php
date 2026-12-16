@@ -1,5 +1,9 @@
 <?php
-// Autor: Rasen Medina | PrjF2 — RAS Football.
+/**
+ * Autor: Rasen Mediñà i Masdeu
+ * Títol: Model d’articles
+ * Descripció: Consulta i modifica articles mitjançant PDO i filtres de propietat.
+ */
 // Un usuari anònim veu tots els articles; un autenticat només els seus.
 // Mateix filtre per al recompte i la llista: evita pàgines buides incorrectes.
 function filtreArticles(?int $uid, string $cerca): array {
@@ -19,8 +23,8 @@ function comptarArticles(PDO $pdo, ?int $uid, string $cerca = ''): int {
 function obtenirArticles(PDO $pdo, int $limit, int $offset, ?int $uid, string $cerca = '', string $ordre = 'date-desc'): array {
     [$where,$params] = filtreArticles($uid,$cerca);
     // ORDER BY no admet paràmetres per als noms de columna: llista tancada.
-    $ordres = ['date-desc'=>'creat_at DESC,id DESC','date-asc'=>'creat_at ASC,id ASC','az'=>'titol ASC,id ASC','za'=>'titol DESC,id DESC'];
-    $q = $pdo->prepare('SELECT id,titol,cos FROM articles'.$where.' ORDER BY '.$ordres[$ordre].' LIMIT :limit OFFSET :offset');
+    $ordres = ['date-desc'=>'creat_at DESC,id DESC','date-asc'=>'creat_at ASC,id ASC','az'=>'titol ASC,cos ASC,id ASC','za'=>'titol DESC,cos DESC,id DESC'];
+    $q = $pdo->prepare('SELECT id,titol,cos FROM articles'.$where.' ORDER BY '.($ordres[$ordre]??$ordres['date-desc']).' LIMIT :limit OFFSET :offset');
     foreach ($params as $k=>$v) $q->bindValue(':'.$k,$v,is_int($v)?PDO::PARAM_INT:PDO::PARAM_STR);
     $q->bindValue(':limit',$limit,PDO::PARAM_INT); $q->bindValue(':offset',$offset,PDO::PARAM_INT);
     $q->execute(); return $q->fetchAll();

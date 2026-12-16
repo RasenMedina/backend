@@ -1,0 +1,11 @@
+{
+    "name": "rasen/ras-football",
+    "description": "Dependències opcionals del projecte RAS Football",
+    "type": "project",
+    "authors": [{"name": "Rasen Mediñà i Masdeu"}],
+    "require": {
+        "php": ">=8.1",
+        "hybridauth/hybridauth": "^3.0",
+        "phpmailer/phpmailer": "^6.10"
+    }
+}

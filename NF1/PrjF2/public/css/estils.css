@@ -1,49 +1,36 @@
-/* Autor: Rasen Medina | Identitat visual de RAS Football. */
-* { box-sizing: border-box; }
-body { margin: 0; padding: 24px 16px; background: #f1f5f9; color: #142b45; font-family: Arial, sans-serif; }
-.contenidor { max-width: 760px; margin: 24px auto; padding: 32px; background: white; border: 1px solid #dbe4ed; border-radius: 12px; box-shadow: 0 8px 30px #16385c15; }
-h1, h2 { color: #0b3d91; }
-h1 { margin-top: 0; }
-/* Cada notícia ocupa un bloc independent. */
-article { padding: 16px 0; border-bottom: 1px solid #dbe4ed; overflow-wrap: anywhere; }
-article h2 { font-size: 20px; margin: 0 0 8px; }
-article p { line-height: 1.6; margin: 0; }
-.articles { margin-top: 20px; }
-/* Flexbox distribueix els controls de navegació. */
-.paginacio { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 24px; flex-wrap: wrap; }
-.boto, button, .desactivat { display: inline-block; padding: 10px 14px; border-radius: 6px; font: inherit; font-weight: bold; text-decoration: none; }
-.boto, button { background: #0b3d91; color: white; border: 0; cursor: pointer; }
-.boto:hover, button:hover { background: #245bb5; }
-.desactivat { background: #e2e8f0; color: #526174; }
-label { display: block; font-weight: bold; margin: 18px 0 6px; }
-input, textarea { width: 100%; padding: 11px; border: 1px solid #9caeba; border-radius: 6px; font: inherit; }
-textarea { resize: vertical; }
-button { margin-top: 20px; }
-.error { color: #ad1924; }
-.correcte { color: #176b3a; font-weight: bold; }
-:focus-visible { outline: 3px solid #3882f6; outline-offset: 3px; }
-@media (max-width: 600px) { .contenidor { padding: 18px; } }
-
-/* Navegació compartida i estils del CRUD i del contacte. */
-.capcalera { max-width: 760px; margin: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 16px; background: #0b3d91; border-radius: 10px; }
-.capcalera a { color: white; text-decoration: none; }
-.capcalera nav { display: flex; flex-wrap: wrap; gap: 16px; }
-.marca { font-weight: bold; font-size: 20px; }
-.peu { text-align: center; padding: 16px; }
-select { width: 100%; padding: 11px; border: 1px solid #9caeba; border-radius: 6px; font: inherit; }
-.taula-jugadors { width: 100%; border-collapse: collapse; margin: 20px 0; overflow-wrap: anywhere; }
-.taula-jugadors th { background: #0b3d91; color: white; text-align: left; }
-.taula-jugadors th, .taula-jugadors td { padding: 10px; border-bottom: 1px solid #dbe4ed; }
-.taula-jugadors tbody tr:nth-child(even) { background: #f1f5f9; }
-.formulari-eliminar { margin: 0; }
-.boto-eliminar { background: #ad1924; margin: 4px 0 0; padding: 6px 10px; }
-.boto-eliminar:hover { background: #86131c; }
-.formulari-jugador { border-top: 1px solid #dbe4ed; padding-top: 24px; }
-@media (max-width: 600px) { .taula-jugadors { display: block; overflow-x: auto; } }
-
-/* Els controls nous reutilitzen la identitat visual de la pràctica anterior. */
-input[type=checkbox] { width:auto; }
-.capcalera nav { align-items:center; }
-.capcalera nav form { display:flex; gap:6px; align-items:center; }
-.capcalera nav button { margin:0; }
-.capcalera nav input[type=search] { min-width:0; }
+/*
+ * Autor: Rasen Mediñà i Masdeu
+ * Títol: Estils de les vistes de gestió
+ * Descripció: Formularis i taules amb els colors corporatius de RAS Football.
+ */
+.contenidor { max-width: 760px; margin: 24px auto; padding: 32px; background:white; border:1px solid #cbd5e1; border-radius:12px; color:#123D68; }
+.contenidor.ample { max-width: 1050px; }
+.contenidor h1 { font-size:1.75rem; font-weight:700; margin-bottom:12px; }
+.contenidor h2 { font-size:1.25rem; font-weight:700; margin:12px 0; }
+.contenidor p { margin:8px 0; overflow-wrap:anywhere; }
+.contenidor label { display:block; font-weight:700; margin:16px 0 6px; }
+.contenidor input:not([type=hidden]):not([type=checkbox]), .contenidor select, .contenidor textarea { display:block; width:100%; padding:11px; background:#f1f5f9; border:1px solid #94a3b8; border-radius:8px; color:#123D68; }
+.contenidor textarea { resize:vertical; }
+.contenidor button, .contenidor .boto, .contenidor .desactivat { display:inline-block; padding:10px 15px; border-radius:8px; font-weight:700; margin:6px 4px 6px 0; }
+.contenidor button,.contenidor .boto { background:#123D68; color:white; cursor:pointer; }
+.contenidor button:hover,.contenidor .boto:hover { background:#2563eb; }
+.contenidor button:disabled { opacity:.5; cursor:default; }
+.contenidor a:not(.boto) { text-decoration:underline; }
+.contenidor .desactivat { background:#e2e8f0; color:#526174; }
+.contenidor .error { color:#ad1924; }
+.contenidor .correcte { color:#176b3a; font-weight:700; }
+.contenidor .articles article { padding:18px 0; border-bottom:1px solid #cbd5e1; overflow-wrap:anywhere; }
+.contenidor .paginacio { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:20px; }
+/* Una taula ampla té scroll propi en pantalles estretes. */
+.contenidor .taula-scroll { overflow-x:auto; }
+.contenidor .taula-jugadors { width:100%; border-collapse:collapse; margin:20px 0; overflow-wrap:anywhere; }
+.contenidor .taula-jugadors th { background:#123D68; color:white; text-align:left; }
+.contenidor .taula-jugadors th,.contenidor .taula-jugadors td { padding:10px; border-bottom:1px solid #dbe4ed; vertical-align:top; }
+.contenidor .taula-jugadors tbody tr:nth-child(even) { background:#f1f5f9; }
+.contenidor .boto-eliminar { background:#ad1924; }
+.contenidor .formulari-jugador { border-top:1px solid #dbe4ed; padding-top:24px; }
+.contenidor .avatar { width:110px; height:110px; object-fit:cover; border-radius:50%; border:1px solid #94a3b8; }
+@media (max-width: 760px) {
+    .contenidor { margin:16px; padding:18px; }
+    .contenidor .taula-jugadors { display:block; overflow-x:auto; }
+}
